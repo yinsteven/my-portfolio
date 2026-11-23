@@ -1,0 +1,211 @@
+        :root {
+            --lakers-purple: #552583;
+            --lakers-dark-purple: #3A1A5B;
+            --lakers-light-purple: #6A35A0;
+            --lakers-soft-purple: #7B4BB3;
+
+            --lakers-gold: #FDB927;
+            --lakers-dark-gold: #C58A00;
+            --lakers-light-gold: #FFD966;
+            --lakers-soft-gold: #F7C948;
+
+            --lakers-black: #000000;
+            --lakers-dark-gray: #222222;
+            --lakers-gray: #555555;
+            --lakers-light-gray: #E5E1EA;
+
+            --lakers-white: #FFFFFF;
+            --lakers-soft-white: #F8F6FA;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@100..900&display=swap');
+
+        body {
+            font-family: "DotGothic16", sans-serif;
+        }
+
+        .fw-100 {
+            font-weight: 100;
+            font-family: "DotGothic16", sans-serif;
+        }
+
+        .fw-200 {
+            font-weight: 200;
+            font-family: "DotGothic16", sans-serif;
+        }
+
+        .fw-300 {
+            font-weight: 300;
+
+        }
+
+        .fw-400 {
+            font-weight: 400;
+            font-family: "DotGothic16", sans-serif;
+        }
+
+        .fw-500 {
+            font-weight: 500;
+            font-family: "DotGothic16", sans-serif;
+        }
+
+        .fw-600 {
+            font-weight: 600;
+            font-family: "DotGothic16", sans-serif;
+        }
+
+        .fw-700 {
+            font-weight: 700;
+            font-family: "DotGothic16", sans-serif;
+        }
+
+        .fw-800 {
+            font-weight: 800;
+            font-family: "DotGothic16", sans-serif;
+        }
+
+        .fw-900 {
+            font-weight: 900;
+            font-family: "DotGothic16", sans-serif;
+        }
+
+        /* 標題 */
+        /* 邁阿密熱火隊 Miami Heat */
+        .mytitle01 {
+            font-size: 64px;
+            font-weight: 900;
+            text-align: center;
+            color: #98002E;
+            /* Heat Red */
+        }
+
+        /* 夏洛特黃蜂隊 Charlotte Hornets */
+        .mytitle02 {
+            font-size: 50px;
+            font-weight: 700;
+            text-align: center;
+            color: #00788C;
+            /* Hornets Teal */
+        }
+
+        /* 密爾瓦基公鹿隊 Milwaukee Bucks */
+        .mytitle03 {
+            font-size: 45px;
+            font-weight: 500;
+            text-align: center;
+            color: #00471B;
+            /* Bucks Green */
+        }
+
+        .mytitle04 {
+            font-size: 45px;
+            font-weight: 500;
+
+            color: #e25513;
+
+        }
+
+        .mytitle05 {
+            font-size: 45px;
+            font-weight: 500;
+
+            color: #cc13a4;
+
+        }
+
+        /* 背景圖 */
+        .bg-img {
+            background-position: center center;
+            background-size: cover;
+        }
+
+        /* 中線 */
+
+        /* Rollar圖層 */
+        /* roller-top 由上往下*/
+        .roller-t {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roller-t .rollerbox-t {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(1, 86, 199, 0.3);
+            transform: translateY(-100%);
+            transition: transform 2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .roller-t:hover .rollerbox-t {
+            transform: translateX(0);
+        }
+
+        /* roller-bottom 由下往上*/
+        .roller-b {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roller-b .rollerbox-b {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(1, 86, 199, 0.3);
+            transform: translateY(100%);
+            transition: transform 2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .roller-b:hover .rollerbox-b {
+            transform: translateX(0);
+        }
+
+        /* roller-left 由左到右*/
+        .roller-l {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roller-l .rollerbox-l {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(1, 86, 199, 0.3);
+            transform: translateX(-100%);
+            transition: transform 2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .roller-l:hover .rollerbox-l {
+            transform: translateX(0);
+        }
+
+        /* roller-right 由右到左*/
+        .roller-r {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roller-r .rollerbox-r {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(1, 86, 199, 0.3);
+            transform: translateX(100%);
+            transition: transform 2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .roller-r:hover .rollerbox-r {
+            transform: translateX(0);
+        }

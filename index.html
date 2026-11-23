@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>學習歷程首頁</title>
+    <link rel="stylesheet" href="myallcss.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+        :root {
+            --grid-blue: #6FC3DF;
+            --beam: #DFFEFF;
+            --cyan-glow: #00D4FF;
+            --clu-orange: #FF7A1A;
+            --void: #000000;
+            --panel: rgba(2, 14, 22, 0.88);
+            --text: #D6F4FF;
+            --step: 0.35s;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 56px 20px 80px;
+            font-family: 'Noto Sans TC', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 50% -10%, rgba(0, 212, 255, 0.16), transparent 55%),
+                var(--void);
+            overflow-x: hidden;
+        }
+
+        /* 電路網格地板 */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(111, 195, 223, 0.10) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(111, 195, 223, 0.10) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse at 50% 30%, black 25%, transparent 78%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 25%, transparent 78%);
+        }
+
+        .mytitle01 {
+            width: min(900px, 100%);
+            margin: 0 auto 64px;
+            padding: 26px 16px;
+            text-align: center;
+            font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+            font-size: clamp(24px, 4.6vw, 40px);
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            color: var(--beam);
+            text-shadow: 0 0 6px var(--cyan-glow), 0 0 22px rgba(0, 212, 255, 0.55);
+            border-top: 1px solid var(--grid-blue);
+            border-bottom: 1px solid var(--grid-blue);
+            box-shadow: 0 -6px 18px -10px var(--cyan-glow), 0 6px 18px -10px var(--cyan-glow);
+            position: relative;
+        }
+
+        /* 標題兩端的光點 */
+        .mytitle01::before,
+        .mytitle01::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            margin-top: -4px;
+            background: var(--clu-orange);
+            box-shadow: 0 0 10px var(--clu-orange);
+        }
+
+        .mytitle01::before { left: 0; }
+        .mytitle01::after { right: 0; }
+
+        /* ===== 項目列表：之字形 ===== */
+        ul {
+            position: relative;
+            width: min(960px, 100%);
+            margin: 0 auto;
+            padding: 0;
+            list-style: none;
+            counter-reset: node;
+        }
+
+        li {
+            counter-increment: node;
+            margin: 0 0 58px;
+            position: relative;
+            z-index: 1;
+        }
+
+        li:last-child {
+            margin-bottom: 0;
+        }
+
+        li a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 44%;
+            padding: 16px 20px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.5;
+            letter-spacing: 0.04em;
+            overflow-wrap: anywhere;
+            color: var(--text);
+            background: var(--panel);
+            border: 1px solid rgba(111, 195, 223, 0.55);
+            box-shadow: inset 0 0 14px rgba(0, 212, 255, 0.06);
+            position: relative;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+        }
+
+        li:nth-child(even) a {
+            margin-left: auto;
+        }
+
+        /* 序號：依時間排序的節點 */
+        li a::before {
+            content: counter(node, decimal-leading-zero);
+            flex: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--grid-blue);
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+        }
+
+        /* 角落亮片 */
+        li a::after {
+            content: "";
+            position: absolute;
+            top: -1px;
+            right: -1px;
+            width: 14px;
+            height: 14px;
+            border-top: 2px solid var(--beam);
+            border-right: 2px solid var(--beam);
+            opacity: 0.7;
+        }
+
+        /* 被光束照到的狀態 */
+        li a.lit {
+            color: var(--beam);
+            border-color: var(--beam);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.7), inset 0 0 16px rgba(0, 212, 255, 0.18);
+        }
+
+        li a.lit::before {
+            color: var(--beam);
+            text-shadow: 0 0 8px var(--cyan-glow);
+        }
+
+        /* 發射器（被 hover 的項目）改為橘色 */
+        li a.emitter {
+            border-color: var(--clu-orange);
+            box-shadow: 0 0 12px rgba(255, 122, 26, 0.7), inset 0 0 16px rgba(255, 122, 26, 0.16);
+            transition-delay: 0s !important;
+        }
+
+        li a.emitter::before {
+            color: var(--clu-orange);
+            text-shadow: 0 0 8px var(--clu-orange);
+        }
+
+        li a.emitter::after {
+            border-color: var(--clu-orange);
+        }
+
+        li a:focus-visible {
+            outline: 2px solid var(--beam);
+            outline-offset: 4px;
+        }
+
+        /* ===== 光線層 ===== */
+        .beams {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .beams path {
+            fill: none;
+            stroke-linejoin: miter;
+        }
+
+        .beams .base {
+            stroke: rgba(111, 195, 223, 0.28);
+            stroke-width: 1.5;
+        }
+
+        .beams .beam {
+            stroke: var(--beam);
+            stroke-width: 3;
+            stroke-dasharray: 1 1;
+            stroke-dashoffset: 1;
+            filter: drop-shadow(0 0 3px var(--cyan-glow)) drop-shadow(0 0 9px var(--cyan-glow));
+            transition: stroke-dashoffset var(--step) linear;
+        }
+
+        .beams .beam.on {
+            stroke-dashoffset: 0;
+        }
+
+        /* 手機：單欄，光線沿左側垂直連接 */
+        @media screen and (max-width: 700px) {
+            body {
+                padding: 36px 14px 60px;
+            }
+
+            .mytitle01 {
+                margin-bottom: 44px;
+                letter-spacing: 0.12em;
+            }
+
+            li {
+                margin-bottom: 36px;
+            }
+
+            li a,
+            li:nth-child(even) a {
+                width: calc(100% - 30px);
+                margin-left: 30px;
+                padding: 14px 14px;
+                font-size: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .beams .beam,
+            li a {
+                transition-duration: 0s !important;
+                transition-delay: 0s !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mytitle01">我的學習歷程筆記 </div>
+    <ul>
+        <li><a href="0923 exercise.html" target="_blank">HTML & CSS排版練習 (20260923)</a></li>
+        <li><a href="lakers,ai.html" target="_blank">湖人隊版面練習 (20260923)</a></li>
+        <li><a href="0924-JS.html" target="_blank">javascript語法簡介(20260924)</a></li>
+        <li><a href="0929 travalfood.html" target="_blank">Opendata 地方美食練習(20260929)</a></li>
+        <li><a href="20261001-01 bootstrap.html" target="_blank">bootstrap 地方美食練習(20261001)</a></li>
+        <li><a href="20261001 BS tables.html" target="_blank">bootstrap Table練習(20261001)</a></li>
+        <li><a href="20261005 bs tables.html" target="_blank">美食列表導入JSON練習(20261005)</a></li>
+        <li><a href="20261006-ch6.html" target="_blank">ch6.bootstrap row練習(20261006)</a></li>
+        <li><a href="20261008-ch7 flex.html" target="_blank">ch7.bootstrap flex練習(20261007)</a></li>
+        <li><a href="20261013-ch7 Timeline.html" target="_blank">ch7. Flex時間軸Timeline(20261013)</a></li>
+        <li><a href="20261015 ch8 表單form.html" target="_blank">ch8. Forms(表單)(20261015)</a></li>
+        <li><a href="20261015 ch8. 表單排版JS.html" target="_blank">ch8. 表單排版(JS)(20261015)</a></li>
+        <li><a href="課程報名表單.html" target="_blank">ch8. 課程報名表單網頁(JS)(20261027)</a></li>
+        <li><a href="履歷.html" target="_blank">個人履歷(20261027)</a></li>
+        <li><a href="20261027 SPA.html" target="_blank">個人簡介(20261029)</a></li>
+        <li><a href="職能治療SPA專案.html" target="_blank">職能治療介紹 個人SPA(20261105)</a></li>
+    </ul>
+
+    <script src="js/jquery-4.0.0.js"></script>
+    <script>
+        (function () {
+            var NS = 'http://www.w3.org/2000/svg';
+            var STEP = 0.35; // 每一段光線的行進秒數，需與 CSS --step 一致
+            var ul = document.querySelector('ul');
+            var links = Array.prototype.slice.call(ul.querySelectorAll('li a'));
+            var svg = document.createElementNS(NS, 'svg');
+            svg.setAttribute('class', 'beams');
+            svg.setAttribute('aria-hidden', 'true');
+            ul.insertBefore(svg, ul.firstChild);
+            var beams = [];
+
+            function box(el) {
+                var u = ul.getBoundingClientRect();
+                var r = el.getBoundingClientRect();
+                return {
+                    left: r.left - u.left,
+                    right: r.right - u.left,
+                    top: r.top - u.top,
+                    cx: r.left - u.left + r.width / 2,
+                    cy: r.top - u.top + r.height / 2
+                };
+            }
+
+            function addPath(d, cls) {
+                var p = document.createElementNS(NS, 'path');
+                p.setAttribute('d', d);
+                p.setAttribute('class', cls);
+                p.setAttribute('pathLength', '1');
+                svg.appendChild(p);
+                return p;
+            }
+
+            function draw() {
+                while (svg.firstChild) svg.removeChild(svg.firstChild);
+                beams = [];
+                var mobile = window.matchMedia('(max-width: 700px)').matches;
+                for (var i = 0; i < links.length - 1; i++) {
+                    var a = box(links[i]);
+                    var b = box(links[i + 1]);
+                    var d;
+                    if (mobile) {
+                        // 從目前項目左緣出發，沿左側軌道向下，再射入下一項
+                        d = 'M' + a.left + ' ' + a.cy + 'H10V' + b.cy + 'H' + b.left;
+                    } else {
+                        // 水平射出 → 在下一項正上方的「鏡面」轉 90° → 垂直射入
+                        var sx = a.cx < b.cx ? a.right : a.left;
+                        d = 'M' + sx + ' ' + a.cy + 'H' + b.cx + 'V' + b.top;
+                    }
+                    addPath(d, 'base');
+                    beams.push(addPath(d, 'beam'));
+                }
+            }
+
+            function fire(from) {
+                links.forEach(function (l, k) {
+                    if (k < from) return;
+                    l.style.transitionDelay = (k - from) * STEP + 's';
+                    l.classList.add('lit');
+                    if (k === from) l.classList.add('emitter');
+                });
+                beams.forEach(function (p, k) {
+                    if (k < from) return;
+                    p.style.transitionDelay = (k - from) * STEP + 's';
+                    p.classList.add('on');
+                });
+            }
+
+            function cease() {
+                links.forEach(function (l) {
+                    l.style.transitionDelay = '0s';
+                    l.classList.remove('lit', 'emitter');
+                });
+                beams.forEach(function (p) {
+                    p.style.transitionDelay = '0s';
+                    p.classList.remove('on');
+                });
+            }
+
+            links.forEach(function (l, i) {
+                l.addEventListener('mouseenter', function () { fire(i); });
+                l.addEventListener('mouseleave', cease);
+                l.addEventListener('focus', function () { fire(i); });
+                l.addEventListener('blur', cease);
+            });
+
+            draw();
+            window.addEventListener('resize', draw);
+            window.addEventListener('load', draw);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+        })();
+    </script>
+</body>
+
+</html>

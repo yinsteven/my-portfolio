@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPA 個人履歷排版練習</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="myallcss.css">
+    <style>
+        :root {
+            /* 背景色（暗色調基底） */
+            --bg-main: #5e5e64;
+            /* 深邃科技黑藍，網頁主背景 */
+            --bg-surface: #121224;
+            /* 區塊背景（Card、Nav），與主背景做出層次 */
+            --bg-glow: rgba(10, 10, 18, 0.8);
+            /* 帶有模糊效果的半透明背景 */
+
+            /* 霓虹核心色（高飽和度、發光感） */
+            --neon-cyan: #00f3ff;
+            /* 科技青藍（主色：連結、強調、邊框） */
+            --neon-pink: #ff007f;
+            /* 霓虹桃紅（輔助色：按鈕、Hover、重要標籤） */
+            --neon-purple: #9d4edd;
+            /* 神秘暗紫（點綴色：漸層、陰影） */
+
+            /* 文字顏色 */
+            --text-main: #f8f9fa;
+            /* 主文字（接近純白，確保好閱讀） */
+            --text-muted: #94a3b8;
+            /* 次要文字（帶點藍灰，用於說明、時間） */
+            --text-neon: #00f3ff;
+            /* 霓虹文字（用於大標題或需要發光的文字） */
+
+            /* 霓虹發光效果（Box Shadow） */
+            --shadow-cyan: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.2);
+            --shadow-pink: 0 0 10px rgba(255, 0, 127, 0.5), 0 0 20px rgba(255, 0, 127, 0.2);
+
+            /* 全域過渡效果 */
+            --transition-fast: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-main);
+        }
+
+
+        /* 幻燈片圖片區域 */
+        .resume-slide {
+            height: 85vh;
+            min-height: 480px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        /* 圖片加上暗色遮罩，讓文字容易閱讀 */
+        .resume-slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(18, 18, 36, 0.92) 0%,
+                    rgba(18, 18, 36, 0.65) 45%,
+                    rgba(18, 18, 36, 0.08) 100%);
+        }
+
+        /* 左下方文字區塊 */
+        .resume-caption {
+            left: 8%;
+            right: auto;
+            bottom: 10%;
+            width: min(620px, 76%);
+            text-align: left;
+            padding: 28px 32px;
+
+            background: rgba(18, 18, 36, 0.78);
+            border-left: 4px solid var(--neon-cyan);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.35);
+
+            box-shadow: var(--shadow-cyan);
+            backdrop-filter: blur(8px);
+
+            color: var(--text-main);
+        }
+
+        /* 小標籤 */
+        .resume-tag {
+            display: inline-block;
+            color: var(--neon-cyan);
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        /* 大標題 */
+        .resume-caption h2 {
+            color: var(--neon-cyan);
+            font-size: clamp(1.7rem, 3vw, 2.6rem);
+            font-weight: 900;
+            text-shadow: 0 0 12px rgba(0, 243, 255, 0.45);
+            margin-bottom: 10px;
+        }
+
+        /* 副標題 */
+        .resume-caption h4 {
+            color: var(--neon-pink);
+            font-size: clamp(1rem, 1.8vw, 1.25rem);
+            margin-bottom: 18px;
+        }
+
+        /* 條列文字 */
+        .resume-caption ul {
+            padding-left: 22px;
+            margin-bottom: 0;
+            line-height: 2;
+        }
+
+        .resume-caption li {
+            color: var(--text-main);
+            padding-left: 4px;
+        }
+
+        .resume-caption li::marker {
+            color: var(--neon-cyan);
+        }
+
+        /* 手機版調整 */
+        @media (max-width: 767.98px) {
+            .resume-slide {
+                height: 75vh;
+                min-height: 450px;
+            }
+
+            .resume-caption {
+                left: 6%;
+                right: auto;
+                bottom: 8%;
+                width: 84%;
+                padding: 20px;
+            }
+
+            .resume-caption ul {
+                line-height: 1.8;
+                font-size: 0.9rem;
+            }
+
+            .resume-caption h4 {
+                line-height: 1.5;
+            }
+        }
+
+        /* SECTION 04：賽博龐克個人介紹 */
+        .cyber-about {
+            background: #0b0b18;
+            color: #f8f9fa;
+            overflow: hidden;
+        }
+
+        /* 左側圖片 */
+        .cyber-about-img {
+            min-height: 520px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .cyber-about-img::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(11, 11, 24, 0.05),
+                    rgba(11, 11, 24, 0.25),
+                    #0b0b18);
+        }
+
+        /* 右側內容 */
+        .cyber-about-content {
+            background:
+                radial-gradient(circle at 90% 10%,
+                    rgba(157, 78, 221, 0.16),
+                    transparent 35%),
+                #0b0b18;
+        }
+
+        /* 英文小標籤 */
+        .cyber-tag {
+            color: #00f3ff;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        /* 主標題 */
+        .cyber-title {
+            color: #00f3ff;
+            font-size: clamp(2rem, 3.5vw, 3.5rem);
+            font-weight: 900;
+            text-shadow:
+                0 0 8px rgba(0, 243, 255, 0.6),
+                0 0 24px rgba(0, 243, 255, 0.25);
+            margin-bottom: 15px;
+        }
+
+        /* 副標題 */
+        .cyber-subtitle {
+            color: #ff007f;
+            font-size: clamp(0.85rem, 1.5vw, 1.2rem);
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+        }
+
+        /* 介紹文字 */
+        .cyber-description {
+            color: #cbd5e1;
+            font-size: 1rem;
+            line-height: 2;
+            margin-bottom: 12px;
+        }
+
+        /* 數據卡片 */
+        .cyber-stat {
+            height: 100%;
+            padding: 22px 8px;
+            background: rgba(18, 18, 36, 0.9);
+            border: 1px solid rgba(0, 243, 255, 0.35);
+            border-bottom: 3px solid #00f3ff;
+            transition: all 0.3s ease;
+        }
+
+        /* 數字 */
+        .cyber-stat-number {
+            color: #00f3ff;
+            font-size: clamp(2rem, 3vw, 2.8rem);
+            font-weight: 900;
+            text-shadow: 0 0 12px rgba(0, 243, 255, 0.5);
+        }
+
+        /* 卡片標題 */
+        .cyber-stat h4 {
+            color: #ff007f;
+            font-size: 1rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        /* 卡片說明 */
+        .cyber-stat p {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin-bottom: 0;
+        }
+
+        /* 滑鼠移過卡片 */
+        .cyber-stat:hover {
+            transform: translateY(-6px);
+            border-color: #ff007f;
+            border-bottom-color: #ff007f;
+            box-shadow:
+                0 0 12px rgba(255, 0, 127, 0.35),
+                0 0 25px rgba(0, 243, 255, 0.12);
+        }
+
+        /* 底部系統狀態 */
+        .cyber-footer-text {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-top: 30px;
+        }
+
+        .cyber-footer-text span {
+            color: #00f3ff;
+            text-shadow: 0 0 8px #00f3ff;
+        }
+
+        /* 手機版 */
+        @media (max-width: 767.98px) {
+            .cyber-about-img {
+                min-height: 300px;
+            }
+
+            .cyber-about-img::after {
+                background: linear-gradient(0deg,
+                        #0b0b18 0%,
+                        transparent 60%);
+            }
+
+            .cyber-about-content {
+                padding: 30px 20px !important;
+            }
+
+            .cyber-tag {
+                letter-spacing: 2px;
+            }
+        }
+
+        /* section 05：賽博龐克工作信念 */
+        .cyber-beliefs {
+            background: #0b0b18;
+            color: #f8f9fa;
+        }
+
+        /* 區塊英文標籤 */
+        .cyber-section-tag {
+            color: #00f3ff;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        /* 區塊標題 */
+        .cyber-section-title {
+            color: #00f3ff;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        /* 標題下方說明 */
+        .cyber-section-desc {
+            color: #94a3b8;
+            margin-top: 15px;
+        }
+
+        /* 三張信念卡片 */
+        .belief-card {
+            height: 100%;
+            padding: 35px 24px;
+            background: #121224;
+            border: 1px solid rgba(0, 243, 255, 0.35);
+            border-bottom: 3px solid #00f3ff;
+            transition: all 0.3s ease;
+        }
+
+        /* 卡片圖示 */
+        .belief-card i {
+            color: #00f3ff;
+            text-shadow: 0 0 12px rgba(0, 243, 255, 0.6);
+        }
+
+        /* 卡片標題 */
+        .belief-card h3 {
+            color: #ff007f;
+            font-size: 1.35rem;
+            font-weight: bold;
+        }
+
+        /* 卡片內文 */
+        .belief-card p {
+            color: #cbd5e1;
+            line-height: 2;
+            text-align: left;
+            margin-bottom: 0;
+        }
+
+        /* 滑鼠移到卡片上 */
+        .belief-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff007f;
+            border-bottom-color: #ff007f;
+            box-shadow:
+                0 0 12px rgba(255, 0, 127, 0.3),
+                0 0 25px rgba(0, 243, 255, 0.12);
+        }
+
+        /* 手機版調整 */
+        @media (max-width: 767.98px) {
+            .cyber-section-tag {
+                letter-spacing: 1px;
+                font-size: 0.75rem;
+            }
+
+            .belief-card {
+                padding: 28px 22px;
+            }
+        }
+
+        /* section 06：關於我 */
+        .cyber-about-me {
+            background: #0b0b18;
+            color: #f8f9fa;
+            overflow: hidden;
+        }
+
+        /* 左側圖片：保留原本 position 排版 */
+        .cyber-about-me-img {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* 右側文字區塊 */
+        .cyber-about-me-content {
+            padding: 55px 35px;
+            background:
+                radial-gradient(circle at 100% 0%,
+                    rgba(157, 78, 221, 0.12),
+                    transparent 40%);
+        }
+
+        /* 關於我主標題 */
+        .cyber-about-me-title {
+            color: #00f3ff;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
+        }
+
+        /* 英文副標題 */
+        .cyber-about-me-en {
+            color: #ff007f;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-left: 10px;
+            text-shadow: 0 0 8px rgba(255, 0, 127, 0.4);
+        }
+
+        /* 關於我的內文 */
+        .cyber-about-me-content p {
+            color: #cbd5e1;
+            font-size: 1rem;
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+
+        /* 了解更多按鈕 */
+        .cyber-about-me-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 24px;
+            color: #00f3ff;
+            background: transparent;
+            border: 1px solid #00f3ff;
+            border-radius: 0;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        /* 滑鼠移到按鈕上 */
+        .cyber-about-me-btn:hover {
+            color: #0b0b18;
+            background: #00f3ff;
+            box-shadow:
+                0 0 10px rgba(0, 243, 255, 0.6),
+                0 0 25px rgba(0, 243, 255, 0.3);
+        }
+
+
+        /* section 06：手機版 RWD */
+        @media (max-width: 767.98px) {
+
+            /* 圖片在手機版縮小，保留原本定位方式 */
+            .cyber-about-me-img {
+                height: 280px !important;
+                opacity: 0.35;
+            }
+
+            /* 讓文字區塊顯示在圖片前面 */
+            .cyber-about-me-content {
+                position: relative;
+                z-index: 2;
+                padding: 300px 22px 35px;
+                background: linear-gradient(to bottom,
+                        rgba(11, 11, 24, 0.1),
+                        #0b0b18 280px);
+            }
+
+            /* 標題 */
+            .cyber-about-me-title {
+                font-size: 2rem;
+            }
+
+            /* 英文副標題 */
+            .cyber-about-me-en {
+                display: block;
+                margin-left: 0;
+                margin-top: 8px;
+                font-size: 0.9rem;
+            }
+
+            /* 內文 */
+            .cyber-about-me-content p {
+                font-size: 0.95rem;
+                line-height: 1.9;
+            }
+        }
+
+        /* SECTION 07：賽博龐克霓虹作品集 */
+        .cyber-portfolio {
+            background: #0b0b18;
+            color: #f8f9fa;
+            padding: 20px 0;
+            overflow: hidden;
+        }
+
+        /* 作品集上方標籤 */
+        .cyber-portfolio-tag {
+            color: #ff4d4d;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-shadow: 0 0 8px rgba(255, 77, 77, 0.5);
+        }
+
+        /* 作品集標題 */
+        .cyber-portfolio-header .h1 {
+            color: #ff4d4d;
+            font-weight: 900;
+            text-shadow:
+                0 0 10px rgba(255, 77, 77, 0.6),
+                0 0 25px rgba(255, 77, 77, 0.25);
+        }
+
+        /* 作品集標題說明 */
+        .cyber-portfolio-header p {
+            color: #cbd5e1;
+            line-height: 2;
+        }
+
+        /* 作品圖示區塊 */
+        .cyber-portfolio-icon {
+            min-width: 110px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        /* 紅色霓虹 */
+        .cyber-red {
+            color: #ff4d4d;
+            text-shadow:
+                0 0 10px rgba(255, 77, 77, 0.6),
+                0 0 25px rgba(255, 77, 77, 0.3);
+        }
+
+        .cyber-red-title {
+            color: #ff4d4d;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(255, 77, 77, 0.4);
+        }
+
+        /* 橘色霓虹 */
+        .cyber-orange {
+            color: #ff9f1c;
+            text-shadow:
+                0 0 10px rgba(255, 159, 28, 0.6),
+                0 0 25px rgba(255, 159, 28, 0.3);
+        }
+
+        .cyber-orange-title {
+            color: #ff9f1c;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(255, 159, 28, 0.4);
+        }
+
+        /* 綠色霓虹 */
+        .cyber-green {
+            color: #39ff88;
+            text-shadow:
+                0 0 10px rgba(57, 255, 136, 0.6),
+                0 0 25px rgba(57, 255, 136, 0.3);
+        }
+
+        .cyber-green-title {
+            color: #39ff88;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(57, 255, 136, 0.4);
+        }
+
+        /* 技術標籤 */
+        .cyber-tech {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* 作品簡介 */
+        .cyber-project-desc {
+            color: #cbd5e1;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        /* 紅色按鈕 */
+        .cyber-btn-red {
+            color: #ff4d4d;
+            background: transparent;
+            border: 1px solid #ff4d4d;
+            border-radius: 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .cyber-btn-red:hover {
+            color: #0b0b18;
+            background: #ff4d4d;
+            box-shadow:
+                0 0 10px rgba(255, 77, 77, 0.6),
+                0 0 25px rgba(255, 77, 77, 0.3);
+        }
+
+        /* 橘色按鈕 */
+        .cyber-btn-orange {
+            color: #ff9f1c;
+            background: transparent;
+            border: 1px solid #ff9f1c;
+            border-radius: 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .cyber-btn-orange:hover {
+            color: #0b0b18;
+            background: #ff9f1c;
+            box-shadow:
+                0 0 10px rgba(255, 159, 28, 0.6),
+                0 0 25px rgba(255, 159, 28, 0.3);
+        }
+
+        /* 綠色按鈕 */
+        .cyber-btn-green {
+            color: #39ff88;
+            background: transparent;
+            border: 1px solid #39ff88;
+            border-radius: 0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .cyber-btn-green:hover {
+            color: #0b0b18;
+            background: #39ff88;
+            box-shadow:
+                0 0 10px rgba(57, 255, 136, 0.6),
+                0 0 25px rgba(57, 255, 136, 0.3);
+        }
+
+        /* 滑鼠移過作品圖示 */
+        .cyber-portfolio .col-md-6:hover .cyber-portfolio-icon {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        /* 手機版 RWD */
+        @media (max-width: 767.98px) {
+
+            .cyber-portfolio-header .h1 {
+                font-size: 2rem;
+            }
+
+            .cyber-portfolio-header p {
+                font-size: 0.9rem;
+                line-height: 1.8;
+            }
+
+            .cyber-portfolio-icon {
+                min-width: 75px;
+            }
+
+            .cyber-portfolio-icon i {
+                font-size: 2.5rem;
+            }
+
+            .cyber-portfolio-content .h3 {
+                font-size: 1.25rem;
+            }
+
+            .cyber-project-desc {
+                font-size: 0.9rem;
+                line-height: 1.8;
+            }
+        }
+
+        /* ========================================
+   SECTION 02 - RegisterModal & LoginModal
+   Cyberpunk Neon Style
+   配色與 SECTION 01 ~ 06 保持一致
+======================================== */
+
+        /* RegisterModal & LoginModal 共用外觀 */
+        #reigisterModal .modal-content,
+        #loginModal .modal-content {
+            background: #121224;
+            color: #f8f9fa;
+            border: 1px solid #00f3ff;
+
+            box-shadow:
+                0 0 10px rgba(0, 243, 255, 0.4),
+                0 0 20px rgba(157, 78, 221, 0.3);
+
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Modal Header */
+        #reigisterModal .modal-header,
+        #loginModal .modal-header {
+            background: #1d1d1f;
+            border-bottom: 1px solid #00f3ff;
+
+            box-shadow:
+                0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        /* Modal 標題 */
+        #reigisterModal .modal-title,
+        #loginModal .modal-title {
+            color: #00f3ff;
+
+            text-shadow:
+                0 0 5px #00f3ff,
+                0 0 10px rgba(0, 243, 255, 0.6);
+
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        /* Modal Body */
+        #reigisterModal .modal-body,
+        #loginModal .modal-body {
+            background: #121224;
+            color: #f8f9fa;
+        }
+
+        /* 表單標籤 */
+        #reigisterModal .form-label,
+        #loginModal .form-label {
+            color: #ff007f;
+
+            text-shadow:
+                0 0 5px rgba(255, 0, 127, 0.5);
+
+            font-weight: 700;
+        }
+
+        /* 表單輸入框 */
+        #reigisterModal .form-control,
+        #loginModal .form-control {
+            background: #0b0b18;
+            color: #f8f9fa;
+
+            border: 1px solid #9d4edd;
+            border-radius: 5px;
+
+            box-shadow:
+                0 0 5px rgba(157, 78, 221, 0.2);
+
+            transition: 0.3s;
+        }
+
+        /* 輸入框 Placeholder */
+        #reigisterModal .form-control::placeholder,
+        #loginModal .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        /* 輸入框 Focus */
+        #reigisterModal .form-control:focus,
+        #loginModal .form-control:focus {
+            background: #0b0b18;
+            color: #f8f9fa;
+
+            border-color: #00f3ff;
+
+            box-shadow:
+                0 0 5px #00f3ff,
+                0 0 10px rgba(0, 243, 255, 0.5);
+
+            outline: none;
+        }
+
+        /* Modal Footer */
+        #reigisterModal .modal-footer,
+        #loginModal .modal-footer {
+            background: #1d1d1f;
+            border-top: 1px solid #9d4edd;
+        }
+
+        /* 註冊按鈕 */
+        #reigisterModal .btn-warning {
+            background: #ff007f;
+            color: #ffffff;
+
+            border: 1px solid #ff007f;
+
+            box-shadow:
+                0 0 5px #ff007f,
+                0 0 10px rgba(255, 0, 127, 0.5);
+
+            font-weight: 900;
+            transition: 0.3s;
+        }
+
+        /* 註冊按鈕 Hover */
+        #reigisterModal .btn-warning:hover {
+            background: #9d4edd;
+            border-color: #9d4edd;
+
+            box-shadow:
+                0 0 10px #9d4edd,
+                0 0 20px rgba(157, 78, 221, 0.6);
+
+            transform: translateY(-2px);
+        }
+
+        /* 登入按鈕 */
+        #loginModal .btn-success {
+            background: #00f3ff;
+            color: #0b0b18;
+
+            border: 1px solid #00f3ff;
+
+            box-shadow:
+                0 0 5px #00f3ff,
+                0 0 10px rgba(0, 243, 255, 0.5);
+
+            font-weight: 900;
+            transition: 0.3s;
+        }
+
+        /* 登入按鈕 Hover */
+        #loginModal .btn-success:hover {
+            background: #9d4edd;
+            color: #ffffff;
+
+            border-color: #9d4edd;
+
+            box-shadow:
+                0 0 10px #9d4edd,
+                0 0 20px rgba(157, 78, 221, 0.6);
+
+            transform: translateY(-2px);
+        }
+
+        /* Modal 內的連結 */
+        #reigisterModal a,
+        #loginModal a {
+            color: #00f3ff;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+        }
+
+        /* 連結 Hover */
+        #reigisterModal a:hover,
+        #loginModal a:hover {
+            color: #ff007f;
+
+            text-shadow:
+                0 0 5px #ff007f,
+                0 0 10px rgba(255, 0, 127, 0.5);
+        }
+
+        /* Modal 關閉按鈕 */
+        #reigisterModal .btn-close,
+        #loginModal .btn-close {
+            filter: invert(1);
+        }
+
+        /* Modal 背景遮罩 */
+        .modal-backdrop.show {
+            background: #050510;
+            opacity: 0.85;
+        }
+
+        /* RWD 手機版 */
+        @media (max-width: 576px) {
+
+            #reigisterModal .modal-content,
+            #loginModal .modal-content {
+                border-radius: 5px;
+
+                box-shadow:
+                    0 0 5px rgba(0, 243, 255, 0.4);
+            }
+
+            #reigisterModal .modal-title,
+            #loginModal .modal-title {
+                font-size: 1.1rem;
+                letter-spacing: 1px;
+            }
+        }
+
+        /* ========================================
+   SECTION 08 - 學經歷介紹
+   Cyberpunk Neon Style
+======================================== */
+
+        #s08 {
+            position: relative;
+            padding-top: 40px;
+            padding-bottom: 40px;
+            overflow: hidden;
+        }
+
+        /* 左側文字區 */
+        #s08 .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 標題 */
+        #s08 .h1 {
+            color: #00f3ff !important;
+
+            text-shadow:
+                0 0 5px #00f3ff,
+                0 0 15px rgba(0, 243, 255, 0.5);
+        }
+
+        /* 學經歷標題 */
+        #s08 dl dt {
+            color: #ff007f;
+            font-weight: 900;
+
+            text-shadow:
+                0 0 5px rgba(255, 0, 127, 0.5);
+
+            padding-top: 10px;
+        }
+
+        /* 學經歷內容 */
+        #s08 dl dd {
+            color: #e0e0f0;
+            line-height: 1.8;
+
+            border-left: 2px solid #9d4edd;
+            padding-left: 15px;
+            margin-bottom: 15px;
+        }
+
+        /* 內層段落 */
+        #s08 dl dd p {
+            margin-bottom: 0;
+        }
+
+        /* 右側圖片 */
+        #s08 .bg-img {
+            right: 0;
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            border-left: 2px solid #00f3ff;
+
+            box-shadow:
+                -5px 0 15px rgba(0, 243, 255, 0.2);
+        }
+
+        /* 手機版 */
+        @media (max-width: 767px) {
+            #s08 {
+                padding-top: 20px;
+                padding-bottom: 20px;
+            }
+
+            #s08 dl dt {
+                padding-top: 5px;
+            }
+
+            #s08 dl dd {
+                padding-left: 10px;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* SECTION 08 背景統一 */
+        #s08 {
+            background-color: #0b0b18;
+
+            background-image:
+                radial-gradient(circle at 15% 50%,
+                    rgba(0, 243, 255, 0.08),
+                    transparent 45%),
+                radial-gradient(circle at 85% 50%,
+                    rgba(157, 78, 221, 0.08),
+                    transparent 45%);
+
+            color: #f8f9fa;
+        }
+
+        /* SECTION 10 - Cyberpunk Neon Style */
+
+        #s10 {
+            background-color: #0b0b18;
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.08), transparent 45%),
+                radial-gradient(circle at 85% 50%, rgba(157, 78, 221, 0.08), transparent 45%);
+            color: #f8f9fa;
+        }
+
+        /* 文字內容 */
+        #s10 p {
+            color: #e0e0f0 !important;
+            line-height: 1.8;
+        }
+
+        /* 清單 */
+        #s10 ul {
+            padding-left: 22px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* 清單文字 */
+        #s10 li {
+            color: #e0e0f0;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        /* 清單符號 */
+        #s10 li::marker {
+            color: #00f3ff;
+        }
+
+        /* 主標題 */
+        #s10 .h1 {
+            color: #00f3ff !important;
+            font-weight: 900;
+            text-shadow: 0 0 5px #00f3ff, 0 0 15px rgba(0, 243, 255, 0.5);
+        }
+
+        /* 英文副標題 */
+        #s10 small {
+            color: #ff007f !important;
+            letter-spacing: 2px;
+            text-shadow: 0 0 5px rgba(255, 0, 127, 0.6);
+        }
+
+        /* 次標題 */
+        #s10 .h2 {
+            color: #9d4edd !important;
+            font-weight: 900;
+            text-shadow: 0 0 5px rgba(157, 78, 221, 0.6);
+        }
+
+        /* 按鈕 */
+        #s10 .btn-outline-info {
+            color: #00f3ff;
+            border-color: #00f3ff;
+            transition: 0.3s;
+        }
+
+        #s10 .btn-outline-info:hover {
+            background-color: #00f3ff;
+            color: #0b0b18;
+            box-shadow: 0 0 10px #00f3ff, 0 0 20px rgba(0, 243, 255, 0.6);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- section 01 社群連結 -->
+    <section id="s01" style="background-color: #0b0b18; border-bottom: 1px solid rgba(0, 243, 255, 0.15);">
+        <div class="container">
+            <div class="row">
+                <div class="text-end py-2">
+                    <a href="#" style="color: #00f3ff; text-shadow: 0 0 8px rgba(0, 243, 255, 0.4);"
+                        class="text-decoration-none me-3">
+                        <i class="fa-brands fa-twitter fa-2x"></i>
+                    </a>
+                    <a href="#" style="color: #ff007f; text-shadow: 0 0 8px rgba(255, 0, 127, 0.4);"
+                        class="text-decoration-none me-3">
+                        <i class="fa-brands fa-instagram fa-2x"></i>
+                    </a>
+                    <a href="#" style="color: #00f3ff; text-shadow: 0 0 8px rgba(0, 243, 255, 0.4);"
+                        class="text-decoration-none">
+                        <i class="fa-brands fa-facebook fa-2x"></i>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- section 02 選單 Navbar -->
+    <!-- <section id="s02">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg bg-body-tertiary">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">認識職能治療</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#">簡介</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">發展史</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    領域
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">成人</a></li>
+                                    <li><a class="dropdown-item" href="#">兒童</a></li>
+                                    <li><a class="dropdown-item" href="#">精神</a></li>
+                                </ul>
+
+                            </li>
+
+                        </ul>
+                        <div>
+                            <button class="btn btn-outline-warning" data-bs-toggle="modal"
+                                data-bs-target="#reigisterModal"
+                                style="color: #00f3ff; border-color: #00f3ff; box-shadow: 0 0 8px rgba(0, 243, 255, 0.3);"><i
+                                    class="fa-brands fa-docker"></i>註冊</button>
+                            <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#loginModal"
+                                style="color: #ff007f; border-color: #ff007f; box-shadow: 0 0 8px rgba(255, 0, 127, 0.3);"><i
+                                    class="fa-brands fa-docker"></i>登入</button>
+                        </div>
+
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </section> -->
+    <!-- reigisterModal -->
+    <!-- <div class="modal fade" id="reigisterModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
+        data-bs-backdrop="static">
+        <div class="modal-dialog  modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header text-bg-info">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">會員註冊</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div>
+                        <div class="row">
+                            <div class="col-6">
+                                <h1>會員守則</h1>
+                                <p>1.身份矩陣唯一性：每位公民僅限註冊一組終端識別碼，嚴禁非法盜用或轉讓他人身份。</p>
+                                <p>2. 數據隱私安全協定：請妥善保管你的存取金鑰（密碼）。因個人疏忽導致憑證外洩，本站不承擔任何數據遺失責任。</p>
+                                <p>3.矩陣言論淨化：嚴禁傳播惡意病毒碼、木馬或散佈攻擊性、侮辱性之超文本訊息，違者將永久斷開連結。</p>
+                                <p>4.智慧產權聲明：本站所有霓虹視覺特效、程式碼與數位資產皆受版權保護，未經授權禁止鏡像複製。</p>
+                                <p>5.終端服務變更：本站保有隨時優化系統架構與修訂本協定之權利，更新時將於主控台公告。</p>
+
+                                <div class="form-check form-switch">
+                                    <input type="checkbox" class="form-check-input" id="switch01">
+                                </div>
+                                <div id="switch_msg" class="text-secondary mt-2">
+                                    已閱
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="mb-3">
+                                    <label for="username" class="form-label">帳號</label>
+                                    <input type="text" class="form-control" id="username" placeholder="哈囉你好嗎~">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="re-username" class="form-label">確認帳號</label>
+                                    <input type="text" class="form-control" id="re-username" placeholder="哈囉你好嗎~">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">密碼</label>
+                                    <input type="text" class="form-control" id="password">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="text" class="form-control form-control-lg" id="email">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
+                        data-bs-target="#loginModal">已經有帳號，直接登入</a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary">確認</button>
+                </div>
+            </div>
+        </div>
+    </div> -->
+    <!-- loginModal -->
+    <!-- <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">-->
+
+
+
+    <!-- section 02 選單 Navbar -->
+    <section id="s02"
+        style="background-color: #0b0b18; border-bottom: 1px solid rgba(0, 243, 255, 0.25); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #0b0b18;">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#"
+                        style="color: #00f3ff; text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);"><i
+                            class="fa-brands fa-docker"></i></a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation"
+                        style="border-color: rgba(0, 243, 255, 0.5);">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#"
+                                    style="color: #00f3ff; text-shadow: 0 0 8px rgba(0, 243, 255, 0.4);"><i
+                                        class="fa-regular fa-house"></i>首頁</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" style="color: #f8f9fa;"><i class="fa-solid fa-flask"
+                                        style="color: #ff007f;"></i>工作經歷</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false" style="color: #f8f9fa;"><i class="fa-solid fa-microscope"
+                                        style="color: #00f3ff;"></i>
+                                    專長項目
+                                </a>
+                                <ul class="dropdown-menu"
+                                    style="background-color: #121224; border: 1px solid rgba(0, 243, 255, 0.35);">
+                                    <li><a class="dropdown-item" href="#" style="color: #f8f9fa;">Action</a></li>
+                                    <li><a class="dropdown-item" href="#" style="color: #f8f9fa;">Another action</a>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider" style="border-color: rgba(0, 243, 255, 0.2);">
+                                    </li>
+                                    <li><a class="dropdown-item" href="#" style="color: #f8f9fa;">Something else
+                                            here</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link disabled" aria-disabled="true"
+                                    style="color: #94a3b8 !important;">Disabled</a>
+                            </li>
+                        </ul>
+                        <div>
+                            <button class="btn btn-outline-warning" data-bs-toggle="modal"
+                                data-bs-target="#reigisterModal"
+                                style="color: #00f3ff; border-color: #00f3ff; box-shadow: 0 0 8px rgba(0, 243, 255, 0.3);"><i
+                                    class="fa-brands fa-docker"></i>註冊</button>
+                            <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#loginModal"
+                                style="color: #ff007f; border-color: #ff007f; box-shadow: 0 0 8px rgba(255, 0, 127, 0.3);"><i
+                                    class="fa-brands fa-docker"></i>登入</button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </section>
+
+    <!-- reigisterModal -->
+    <div class="modal fade" id="reigisterModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
+        data-bs-backdrop="static">
+        <div class="modal-dialog  modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header text-bg-info">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">會員註冊</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div>
+                        <div class="row">
+                            <div class="col-6">
+                                <h1>會員守則</h1>
+                                <p>1.身份矩陣唯一性：每位公民僅限註冊一組終端識別碼，嚴禁非法盜用或轉讓他人身份。</p>
+                                <p>2. 數據隱私安全協定：請妥善保管你的存取金鑰（密碼）。因個人疏忽導致憑證外洩，本站不承擔任何數據遺失責任。</p>
+                                <p>3.矩陣言論淨化：嚴禁傳播惡意病毒碼、木馬或散佈攻擊性、侮辱性之超文本訊息，違者將永久斷開連結。</p>
+                                <p>4.智慧產權聲明：本站所有霓虹視覺特效、程式碼與數位資產皆受版權保護，未經授權禁止鏡像複製。</p>
+                                <p>5.終端服務變更：本站保有隨時優化系統架構與修訂本協定之權利，更新時將於主控台公告。</p>
+
+                                <div class="form-check form-switch">
+                                    <input type="checkbox" class="form-check-input" id="switch01">
+                                </div>
+                                <div id="switch_msg" class="text-secondary mt-2">
+                                    已閱
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="mb-3">
+                                    <label for="username" class="form-label">帳號</label>
+                                    <input type="text" class="form-control" id="username" placeholder="哈囉你好嗎~">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="re-username" class="form-label">確認帳號</label>
+                                    <input type="text" class="form-control" id="re-username" placeholder="哈囉你好嗎~">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">密碼</label>
+                                    <input type="text" class="form-control" id="password">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="text" class="form-control form-control-lg" id="email">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
+                        data-bs-target="#loginModal">已經有帳號，直接登入</a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary">確認</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- loginModal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header text-bg-success">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">會員登入</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">帳號</label>
+                        <input type="text" class="form-control" id="username" placeholder="請輸入帳號~">
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">密碼</label>
+                        <input type="text" class="form-control" id="password" placeholder="">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
+                        data-bs-target="#reigisterModal">沒帳號?請註冊</a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary">登入</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- section 03 幻燈片效果 carouse AI版本 -->
+    <section id="s03">
+        <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="false">
+
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+
+                <!-- 第一張：霓虹運動場 -->
+                <div class="carousel-item active resume-slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1920&q=85');">
+
+                    <div class="carousel-caption resume-caption wow animate__lightSpeedInLeft" data-wow-duration="s"
+                        data-wow-delay="s" data-wow-iteration="1">
+                        <span class="resume-tag">01 / ABOUT ME</span>
+                        <h2>跨領域學習者</h2>
+                        <h4>從職能治療到網頁開發</h4>
+
+                        <ul>
+                            <li>具備職能治療相關工作背景</li>
+                            <li>喜歡觀察問題、分析需求與尋找解法</li>
+                            <li>持續學習前端網頁設計與程式開發</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 第二張： -->
+                <div class="carousel-item resume-slide" style="background-image: url(images/賽博圖片2.avif);">
+
+                    <div class="carousel-caption resume-caption wow animate__lightSpeedInLeft" data-wow-duration="2s"
+                        data-wow-delay="s" data-wow-iteration="1">
+                        <span class="resume-tag">02 / MY JOURNEY</span>
+                        <h2>持續累積技術</h2>
+                        <h4>從基礎開始，逐步建立實作能力</h4>
+
+                        <ul>
+                            <li>HTML、CSS、Bootstrap 響應式排版</li>
+                            <li>JavaScript、jQuery 與 API 資料串接</li>
+                            <li>Python、PHP、Laravel 與 Git 版本控制</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 第三張：未來探索與成長 -->
+                <div class="carousel-item resume-slide" style="background-image: url(images/賽博圖片3.avif);">
+
+                    <div class="carousel-caption resume-caption wow animate__lightSpeedInLeft" data-wow-duration="2s"
+                        data-wow-delay="s" data-wow-iteration="1">
+                        <span class="resume-tag">03 / MY STRENGTHS</span>
+                        <h2>解決問題，持續進步</h2>
+                        <h4>不只追求完成，也希望真正理解</h4>
+
+                        <ul>
+                            <li>願意面對錯誤，逐步除錯與修正</li>
+                            <li>重視邏輯、細節與使用者體驗</li>
+                            <li>保持好奇心，將學習轉化為實作</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 左右切換按鈕 -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+
+        </div>
+    </section>
+
+    <!-- section 04 個人能力數據 -->
+    <section id="s04" class="cyber-about">
+        <div class="container-fluid">
+            <div class="row align-items-stretch">
+
+                <!-- 左側圖片 -->
+                <div class="col-md-5 bg-img cyber-about-img" style="background-image:url(images/賽博圖片7.avif)">
+                </div>
+
+                <!-- 右側文字 -->
+                <div class="col-md-7 text-center py-5 cyber-about-content">
+
+                    <div class="cyber-tag">SYSTEM PROFILE / 004</div>
+
+                    <h1 class="cyber-title wow animate__flipInY" data-wow-duration="5s" data-wow-delay="s"
+                        data-wow-iteration="1">
+                        不被定義，持續進化
+                    </h1>
+
+                    <h2 class="cyber-subtitle">
+                        FROM THERAPY TO TECHNOLOGY
+                    </h2>
+
+                    <p class="cyber-description">
+                        從職能治療出發，以觀察力理解需求，
+                        用邏輯拆解問題，透過程式打造自己的可能性
+                    </p>
+
+                    <p class="cyber-description">
+                        每一次除錯都是突破，每一個作品都是成長
+                        不只學會寫程式，更要理解程式背後的思考
+                    </p>
+
+                    <!-- 數據卡片 -->
+                    <div class="row mt-5 g-3">
+
+                        <div class="col-6 col-lg-3">
+                            <div class="cyber-stat">
+                                <div class="cyber-stat-number counter">4+</div>
+                                <h4>年資歷</h4>
+                                <p>職能治療背景</p>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3">
+                            <div class="cyber-stat">
+                                <div class="cyber-stat-number counter">6+</div>
+                                <h4>技術領域</h4>
+                                <p>前後端持續探索</p>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3">
+                            <div class="cyber-stat">
+                                <div class="cyber-stat-number counter">3</div>
+                                <h4>開發方向</h4>
+                                <p>網頁、資料、後端</p>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3">
+                            <div class="cyber-stat">
+                                <div class="cyber-stat-number counter">10000+</div>
+                                <h4>成長可能</h4>
+                                <p>持續學習與突破</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="cyber-footer-text">
+                        <span>●</span> LEARNING MODE : ACTIVE
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- section 05 個人特質(風格) -->
+    <!-- <section id="s05">
+        <div class="container">
+            <h2 class="text-center my-3">我的工作信念</h2>
+            <div class="row">
+                <div class="col-md-4 text-center shadow-sm">
+                    <i class="fa-solid fa-crosshairs fa-4x"></i>
+                    <h3 class="my-4">主動解決問題</h3>
+                    <p>面對問題先釐清拆解......</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <i class="fa-regular fa-comments"></i>
+                    <h3 class="my-4">善用溝通能力</h3>
+                    <p>與他人溝通，達成一致目標......</p>
+                </div>
+                <div class="col-md-4 text-center shadow-sm">
+                    <i class="fa-solid fa-crosshairs fa-4x"></i>
+                    <h3 class="my-4">適時求助</h3>
+                    <p>遇到困難時......</p>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section> -->
+
+
+    <!-- section 05 個人特質(風格) AI生成 -->
+    <section id="s05" class="cyber-beliefs">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <p class="cyber-section-tag">MY WORKING PRINCIPLES / 005</p>
+                <h2 class="cyber-section-title">我的工作信念</h2>
+                <p class="cyber-section-desc">保持思考、有效溝通，持續突破自我。</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="belief-card text-center">
+                        <i class="fa-solid fa-crosshairs fa-3x"></i>
+                        <h3 class="my-4">主動解決問題</h3>
+                        <p>
+                            面對問題時，先釐清原因、拆解步驟，
+                            再逐步尋找解決方法。
+                            遇到程式錯誤時，也會透過測試與除錯，
+                            累積經驗並持續改善。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="belief-card text-center">
+                        <i class="fa-regular fa-comments fa-3x"></i>
+                        <h3 class="my-4">善用溝通能力</h3>
+                        <p>
+                            主動傾聽不同的想法，確認彼此的需求，
+                            讓資訊傳達更清楚。
+                            我相信良好的溝通與團隊合作，
+                            能讓問題更快找到解決方向。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="belief-card text-center">
+                        <i class="fa-solid fa-lightbulb fa-3x"></i>
+                        <h3 class="my-4">適時求助與學習</h3>
+                        <p>
+                            遇到不熟悉的問題時，先嘗試分析與查找資料，
+                            必要時主動請教他人。
+                            不害怕承認不足，並將每次回饋
+                            轉化為下一次進步的動力。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- section 06 關於我 -->
+    <!-- <section id="s06" style="position: relative;">
+        <div class="row">
+            <div class="col-md-5 bg-img" style="background-image: url(images/賽博圖片5.avif); height: 500px; position: absolute;top: 0; bottom: 0;"></div>
+        </div>
+        <div class="container">
+            <div class="row justify-content-end">
+                <div class="col-md-7">
+                    <div class="h2">關於我 <span class="text-success">ABOUT ME</span></div>
+                    <p>我是一位全端工程師....</p>
+                    <p>我相信最好的作品不只是....</p>
+                    <p>目前正在累積xxx作品，增加xxx技能</p>
+                    <a href="#" class="btn btn-warning">了解更多</a>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+
+    <!-- section 06 關於我 AI生成-->
+    <section id="s06" class="cyber-about-me" style="position: relative;">
+        <div class="row">
+            <div class="col-md-5 bg-img cyber-about-me-img"
+                style="background-image: url(images/賽博圖片5.avif);  position: absolute;top: 0; bottom: 0;">
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row justify-content-end py-3">
+                <div class="col-md-7 cyber-about-me-content">
+
+                    <div class="h2 cyber-about-me-title">
+                        關於我
+                        <span class="cyber-about-me-en">ABOUT ME</span>
+                    </div>
+
+                    <p>
+                        我是一位從職能治療跨領域投入網頁開發的學習者。
+                        過去的工作經驗培養了我的觀察力、溝通能力與問題分析能力，
+                        也讓我學會從不同角度理解需求，並尋找合適的解決方法。
+                    </p>
+
+                    <p>
+                        我相信，好的作品不只是畫面美觀，
+                        更需要兼顧使用者體驗、操作邏輯與實際需求。
+                        在學習程式的過程中，我持續練習版面設計、功能實作與錯誤排除，
+                        讓每一次修改都成為累積經驗的機會。
+                    </p>
+
+                    <p>
+                        目前持續學習 HTML、CSS、Bootstrap、JavaScript 與 jQuery，
+                        並接觸 Python、PHP、Laravel 及資料庫相關技術，
+                        透過課堂練習與個人作品，逐步建立前後端開發的基礎能力。
+                    </p>
+
+                    <p>
+                        對我而言，學習不是一次就把所有事情做到完美，
+                        而是在遇到問題時願意嘗試、查找資料、請教他人，
+                        並持續修正與進步。
+                    </p>
+
+                    <a href="index.html" class="btn cyber-about-me-btn">
+                        探索我的學習歷程
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- section 07 作品集 -->
+    <!-- <section id="s07">
+        <div class="container my-5">
+            <div class="h1 text-center fw-900 text-info my-4">精選作品集</div>
+            <p class="text-center">以下是我在學習中累積下來的練習作品，從初學到複雜，從前端到全端....</p>
+            <div class="row">
+                <div class="col-md-6 d-flex align-items-center mt-3">
+                    <i class="fa-solid fa-book-open-reader text-danger me-3 fa-8x"></i>
+                    <div>
+                        <div class="h3">作品名稱01(限制6個字數)</div>
+                        <p class="mb-0">使用技術: HTML/CSS/JAVASCRIPT</p>
+                        <p>作品簡介:結合前段切版布局....</p>
+                        <a href="#" class="btn btn-outline-success"><i class="fa-solid fa-laptop"></i>作品連結</a>
+                    </div>
+
+                </div>
+                <div class="col-md-6 d-flex align-items-center mt-3">
+                    <i class="fa-solid fa-book-open-reader text-danger me-3 fa-8x"></i>
+                    <div>
+                        <div class="h3">作品名稱02(限制6個字數)</div>
+                        <p class="mb-0">使用技術: HTML/CSS/JAVASCRIPT</p>
+                        <p>作品簡介:結合前段切版布局....</p>
+                        <a href="#" class="btn btn-outline-success"><i class="fa-solid fa-laptop"></i>作品連結</a>
+                    </div>
+                </div>
+                <div class="col-md-6 d-flex align-items-center mt-3">
+                    <i class="fa-solid fa-book-open-reader text-danger me-3 fa-8x"></i>
+                    <div>
+                        <div class="h3">作品名稱03(限制6個字數)</div>
+                        <p class="mb-0">使用技術: HTML/CSS/JAVASCRIPT</p>
+                        <p>作品簡介:結合前段切版布局....</p>
+                        <a href="#" class="btn btn-outline-success"><i class="fa-solid fa-laptop"></i>作品連結</a>
+                    </div>
+                </div>
+                <div class="col-md-6 d-flex align-items-center mt-3">
+                    <i class="fa-solid fa-book-open-reader text-danger me-3 fa-8x"></i>
+                    <div>
+                        <div class="h3">作品名稱04(限制6個字數)</div>
+                        <p class="mb-0">使用技術: HTML/CSS/JAVASCRIPT</p>
+                        <p>作品簡介:結合前段切版布局....(約50字)</p>
+                        <a href="#" class="btn btn-outline-success"><i class="fa-solid fa-laptop"></i>作品連結</a>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+    </section> -->
+
+
+    <!-- section 07 作品集 AI生成-->
+    <section id="s07" class="cyber-portfolio">
+        <div class="container my-5">
+
+            <!-- 作品集標題 -->
+            <div class="cyber-portfolio-header text-center my-4">
+                <div class="cyber-portfolio-tag">MY PROJECTS / 007</div>
+                <div class="h1 fw-900 my-4">精選作品集</div>
+                <p>
+                    以下是我在學習過程中累積的實作作品，
+                    從網頁版面設計、資料串接到互動功能，
+                    持續將所學技術轉化為實際成果。
+                </p>
+            </div>
+
+            <div class="row">
+
+                <!-- 作品 01 -->
+                <div class="col-md-6 d-flex align-items-center mt-3">
+                    <div class="cyber-portfolio-icon cyber-red me-3">
+                        <i class="fa-solid fa-laptop-code fa-4x"></i>
+                    </div>
+
+                    <div class="cyber-portfolio-content">
+                        <div class="h3 cyber-red-title">履歷網站</div>
+                        <p class="mb-2 cyber-tech">
+                            使用技術：HTML / CSS / Bootstrap
+                        </p>
+                        <p class="cyber-project-desc">
+                            建立個人履歷與學習歷程網站，運用 Bootstrap
+                            響應式排版呈現個人介紹、工作經歷與專業能力，
+                            搭配霓虹視覺設計，提升整體瀏覽體驗。
+                        </p>
+                        <a href="#" class="btn cyber-btn-red">
+                            <i class="fa-solid fa-laptop me-2"></i>作品連結
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 作品 02 -->
+                <div class="col-md-6 d-flex align-items-center mt-3">
+                    <div class="cyber-portfolio-icon cyber-orange me-3">
+                        <i class="fa-solid fa-utensils fa-4x"></i>
+                    </div>
+
+                    <div class="cyber-portfolio-content">
+                        <div class="h3 cyber-orange-title">美食資料</div>
+                        <p class="mb-2 cyber-tech">
+                            使用技術：HTML / CSS / JavaScript / jQuery / API
+                        </p>
+                        <p class="cyber-project-desc">
+                            透過 AJAX 串接開放資料 API，取得地方美食相關資訊，
+                            並將店家名稱、地址、電話與特色內容動態呈現在網頁中，
+                            練習資料處理與前端呈現。
+                        </p>
+                        <a href="#" class="btn cyber-btn-orange">
+                            <i class="fa-solid fa-laptop me-2"></i>作品連結
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 作品 03 -->
+                <div class="col-md-6 d-flex align-items-center mt-3">
+                    <div class="cyber-portfolio-icon cyber-green me-3">
+                        <i class="fa-solid fa-timeline fa-4x"></i>
+                    </div>
+
+                    <div class="cyber-portfolio-content">
+                        <div class="h3 cyber-green-title">學習時間軸</div>
+                        <p class="mb-2 cyber-tech">
+                            使用技術：HTML / CSS / Bootstrap
+                        </p>
+                        <p class="cyber-project-desc">
+                            使用 Flex 與 Bootstrap 建立個人學習歷程時間軸，
+                            以日期和項目呈現不同階段的學習成果，
+                            並透過版面配置與響應式設計，讓內容更清楚易讀。
+                        </p>
+                        <a href="#" class="btn cyber-btn-green">
+                            <i class="fa-solid fa-laptop me-2"></i>作品連結
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 作品 04 -->
+                <div class="col-md-6 d-flex align-items-center mt-3">
+                    <div class="cyber-portfolio-icon cyber-red me-3">
+                        <i class="fa-solid fa-martini-glass-citrus fa-4x"></i>
+                    </div>
+
+                    <div class="cyber-portfolio-content">
+                        <div class="h3 cyber-red-title">酒吧資訊</div>
+                        <p class="mb-2 cyber-tech">
+                            使用技術：HTML / CSS / JavaScript / JSON
+                        </p>
+                        <p class="cyber-project-desc">
+                            建立酒吧資訊展示頁面，透過 JSON 資料管理店家名稱、
+                            地址、營業時間與消費資訊，結合前端版面設計，
+                            練習資料結構與動態內容呈現。
+                        </p>
+                        <a href="#" class="btn cyber-btn-red">
+                            <i class="fa-solid fa-laptop me-2"></i>作品連結
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- section 08 學經歷介紹 -->
+    <!-- <section id="s08" style="position: relative;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-7">
+                    <div class="h1 text-center text-info my-4 fw-900">學經歷介紹</div>
+
+                    <dl class="row">
+                        <dt class="col-sm-3">個人特質</dt>
+                        <dd class="col-sm-9">7年職能治療師</dd>
+
+                        <dt class="col-sm-3">學歷</dt>
+                        <dd class="col-sm-9">
+                            <p>輔仁大學職能治療學系畢業</p>
+                        </dd>
+
+                        <dt class="col-sm-3">工作年資</dt>
+                        <dd class="col-sm-9">This definition is short, so no extra paragraphs or anything.</dd>
+
+                        <dt class="col-sm-3 text-truncate">x診所經歷</dt>
+                        <dd class="col-sm-9">This can be useful when space is tight. Adds an ellipsis at the end.
+                        </dd>
+
+                        <dt class="col-sm-3">xx公司經歷</dt>
+                        <dd class="col-sm-9">
+                            <dl class="row">
+                                <dt class="col-sm-4">Nested definition list</dt>
+                                <dd class="col-sm-8">I heard you like definition lists. Let me put a definition list
+                                    inside your definition list.</dd>
+                            </dl>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-end">
+            <div class="col-md-5 bg-img d-none d-md-block"
+                style="position: absolute;background-image: url(images/賽博圖片6.avif);top: 0; bottom: 0;">
+
+            </div>
+        </div>
+    </section> -->
+
+    <!-- section 08 學經歷介紹 AI生成-->
+    <section id="s08" style="position: relative;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-7">
+                    <div class="h1 text-center text-info my-4 fw-900">學經歷介紹</div>
+
+                    <dl class="row">
+                        <dt class="col-sm-3">個人特質</dt>
+                        <dd class="col-sm-9">
+                            具備細心觀察、耐心溝通及團隊合作能力，重視問題分析與實際解決。
+                        </dd>
+
+                        <dt class="col-sm-3">學歷</dt>
+                        <dd class="col-sm-9">
+                            <p>輔仁大學職能治療學系畢業</p>
+                        </dd>
+
+                        <dt class="col-sm-3">工作年資</dt>
+                        <dd class="col-sm-9">
+                            7年職能治療師臨床工作經驗，具備專業評估、治療規劃及個案溝通能力。
+                        </dd>
+
+                        <dt class="col-sm-3 text-truncate">職能治療經歷</dt>
+                        <dd class="col-sm-9">
+                            長期投入職能治療相關工作，累積個案服務、治療活動設計、家屬衛教及跨專業合作經驗。
+                        </dd>
+
+                        <dt class="col-sm-3">程式設計學習</dt>
+                        <dd class="col-sm-9">
+                            目前參與職訓課程，學習 HTML、CSS、Bootstrap、JavaScript、jQuery、Python 及 Laravel，
+                            逐步培養網頁設計與程式開發能力。
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-end">
+            <div class="col-md-5 bg-img d-none d-md-block"
+                style="position: absolute;background-image: url(images/賽博圖片6.avif);top: 0; bottom: 0;">
+            </div>
+        </div>
+    </section>
+
+    <!-- section 09 聯絡我 -->
+    <section id="s09">
+        <div class="container py-4">
+            <div class="h1 text-center section-title my-4">聯絡我Contact Me</div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3 form-floating">
+                        <label for="username" class="form-label">姓名</label>
+                        <input type="text" class="form-control form-control-lg" id="username" placeholder="xxxxxxxx">
+                    </div>
+                    <div class="mb-3 form-floating">
+                        <label for="email" class="form-label">電子信箱</label>
+                        <input type="text" class="form-control form-control-lg" id="email" placeholder="xxxxxxxx">
+
+                    </div>
+                    <select name="" class="form-select form-select-lg " id="">
+                        <option value="" selected disabled class="text-center fw-900">---聯絡主題---</option>
+                        <option value="臺中市">面試邀約</option>
+                        <option value="臺中市">專案討論</option>
+                        <option value="臺中市">接案洽詢</option>
+                        <option value="臺中市">其他</option>
+                    </select>
+                    <textarea name="" id="" class="form-control my-3" cols="10" rows="8"
+                        placeholder="請輸入訊息內容...."></textarea>
+                    <div class="text-end my-3">
+                        <button class="btn btn-primary">送出</button>
+                        <button class="btn btn-secondary">取消</button>
+
+                    </div>
+                </div>
+                <div class="col-md-6" style="height: 500px;">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d17319.498320634528!2d120.67786028005656!3d24.137480518240707!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34693d64d1044fd1%3A0xf2a8df92e82772a8!2zNDA06Ie65Lit5biC5YyX5Y2A6YKx5Y6d6YeM5aSn6ZuF6LevMTAw5be3MuW8hOiZnywgNw!5e0!3m2!1szh-TW!2stw!4v1793674349207!5m2!1szh-TW!2stw"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+            </div>
+    </section>
+
+    <!-- section 10 未來展望 -->
+    <!-- <section id="s10">
+        <div class="row">
+            <div class="col-md-6 bg-img" style="background-image: url(images/賽博圖片9.avif);">
+                <div class="col-8 p-3 shadow-sm" style="background-color: rgba(0, 0, 0, 0.3);">
+                    <div class="h1 text-light">未來願景</div><small class="text-info">Future Vision</small>
+                    <div class="h2 text-white">持續精進，累積實力...</div>
+                    <p class="text-white">我認為優秀的工程師不只有熟悉語法，也要.....(產生150字 ul li 排版 必要時可加入CSS和技術標籤)</p>
+                    <a href="#s07" class="btn btn-outline-info w-100">查看我的作品</a>
+                </div>
+
+            </div>
+            <div class="col-md-6 bg-img" style="background-image: url(images/賽博圖片9.avif);">
+                <div class="col-8 p-3 shadow-sm" style="background-color: rgba(0, 0, 0, 0.3);">
+                    <div class="h1 text-light">職涯發展</div><small class="text-info">Career Development</small>
+                    <div class="h2 text-white">探索AI...</div>
+                    <p class="text-white">關於人工智慧的議題.....(產生150字 ul li 排版 必要時可加入CSS和技術標籤)</p>
+                    <a href="#s09" class="btn btn-outline-info w-100">與我聯絡</a>
+                </div>
+
+            </div>
+        </div>
+    </section> -->
+
+    <!-- section 10 未來展望 AI生成 -->
+    <section id="s10">
+        <div class="row">
+            <div class="col-md-6 bg-img" style="background-image: url(images/未來);">
+                <div class="col-8 p-3 shadow-sm" style="background-color: rgba(0, 0, 0, 0.3);">
+                    <div class="h1 text-light">未來願景</div><small class="text-info">Future Vision</small>
+                    <div class="h2 text-white">持續精進，累積實力...</div>
+                    <p class="text-white">
+                        我認為優秀的工程師不只有熟悉語法，更需要具備邏輯思考、問題分析與持續學習的能力。
+                    <ul>
+                        <li>持續精進 HTML5、CSS3，建立良好的網頁結構與視覺排版能力。</li>
+                        <li>運用 Bootstrap 製作 RWD 響應式網頁，提升不同裝置的使用體驗。</li>
+                        <li>加強 JavaScript、jQuery，培養互動功能開發與程式邏輯能力。</li>
+                        <li>學習 Python、Laravel，逐步理解後端開發、資料處理與系統運作。</li>
+                        <li>透過 Git、GitHub 管理專案，累積實作、除錯及獨立解決問題的經驗。</li>
+                    </ul>
+                    </p>
+                    <a href="#s07" class="btn btn-outline-info w-100">查看我的作品</a>
+                </div>
+
+            </div>
+            <div class="col-md-6 bg-img" style="background-image: url(images/職涯);">
+                <div class="col-8 p-3 shadow-sm" style="background-color: rgba(0, 0, 0, 0.3);">
+                    <div class="h1 text-light">職涯發展</div><small class="text-info">Career Development</small>
+                    <div class="h2 text-white">探索 AI，跨域整合...</div>
+                    <p class="text-white">
+                        人工智慧正在改變各個產業的工作模式，我希望持續探索 AI 技術，思考如何將資訊科技與過去的專業經驗結合。
+                    <ul>
+                        <li>認識生成式 AI 與 ChatGPT，了解人工智慧在日常工作中的應用。</li>
+                        <li>學習 Prompt 提示詞設計，提升與 AI 溝通及取得有效資訊的能力。</li>
+                        <li>探索 Python 與 AI 的結合，了解資料處理及自動化應用。</li>
+                        <li>思考 AI 如何應用於醫療服務、職能治療及行政流程，改善使用者體驗。</li>
+                        <li>結合七年職能治療師的工作經驗與資訊技術，培養跨領域整合能力，開拓未來更多元的職涯方向。</li>
+                    </ul>
+                    </p>
+                    <a href="#s09" class="btn btn-outline-info w-100">與我聯絡</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- section 11 Footer -->
+    <section id="s11" class="bg-dark">
+        <div class="container">
+            <ul class="nav">
+                <li class="nav-item">
+                    <a class="nav-link active disabled" aria-current="page" href="#">Active</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Link</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Link</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                </li>
+            </ul>
+
+        </div>
+    </section>
+
+
+
+
+
+
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/counterup2@2.0.2/dist/index.js">	</script>
+
+    <script>
+        const counterUp = window.counterUp.default
+
+        const callback = entries => {
+            entries.forEach(entry => {
+                const el = entry.target
+                if (entry.isIntersecting && !el.classList.contains('is-visible')) {
+                    counterUp(el, {
+                        duration: 2000,
+                        delay: 16,
+                    })
+                    el.classList.add('is-visible')
+                }
+            })
+        }
+
+        const IO = new IntersectionObserver(callback, { threshold: 1 })
+
+        const counters = document.querySelectorAll('.counter')
+        counters.forEach(el => IO.observe(el))
+    </script>
+    <script src="js/wow.min.js"></script>
+    <script>
+        new WOW().init();
+    </script>
+
+</body>
+
+</html>

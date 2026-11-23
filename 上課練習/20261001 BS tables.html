@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="myallcss.css">
+    <style>
+        *:root {
+            --lakers-gold: #FDB927;
+        }
+
+        @media screen and (max-width:768px) {
+            .table-rwd thead {
+                display: none;
+            }
+
+            .table-rwd tbody tr {
+                display: block;
+                margin-top: 15px;
+                border: 3px solid var(--lakers-gold);
+                border-radius: 20px;
+            }
+
+            .table-rwd tbody tr td {
+                display: block;
+                overflow: hidden;
+            }
+
+            /* 偽元素 */
+            .table-rwd tbody tr td::before {
+                content: attr(data-th) " : ";
+                font-weight: 900;
+                color: rgb(74, 11, 211);
+                font-size: 20px;
+                display: block;
+                float: left;
+                width: 30%;
+                text-align: right;
+                padding-right: 10px
+            }
+
+            .table-rwd tbody tr td span {
+                display: block;
+                float: left;
+                width: 70%;
+                font-size: 18px;
+                word-break: break-all;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="display-2 fw-500 text-center">飲料產品列表</div>
+
+        <table class="table fw-400 table-bordered  table-hover table-sm table-rwd">
+            <thead>
+                <tr class="table-warning">
+                    <th>產品編號</th>
+                    <th>產品名稱</th>
+                    <th>產品價格</th>
+                    <th>產品數量</th>
+                    <th>產品備註</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-th="產品編號"><span>01</span></td>
+                    <td data-th="產品名稱"><span>美式咖啡</span></td>
+                    <td data-th="產品價格"><span>60</span></td>
+                    <td data-th="產品數量"><span>15</span></td>
+                    <td data-th="產品備註">
+                        <span>kjldkjflsdjflskdjfsldkfjslfjsdfdssdfffffffffffffffffffffffff能源國外信用聯盟風情，來源範圍內生成有可能語文篇文章，城市走到效果，學生告訴你見過你也介紹治療屬於大賽找到還是美女另外支持經過一年，身份下載地址，等方面嘿嘿不起準確做出既然查看恐怕開通夢想通訊商機追求，玩家面臨，下載次數觀眾當然允許失望現代資本文件良好以。</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-th="產品編號"><span>02</span></td>
+                    <td data-th="產品名稱"><span>拿鐵咖啡</span></td>
+                    <td data-th="產品價格"><span>70</span></td>
+                    <td data-th="產品數量"><span>10</span></td>
+                    <td data-th="產品備註">
+                        <span>點評電視劇套件財富同步不管專利溫度男人對方學術我去財富，一半圖書館模組對他不過房子巨大運動不是一個就會人口祝福，律師討論區心中攝影之外要有點擊數你沒有轉貼你們貨幣，這個商品影片用戶名熟悉到處模型擔任清除接着人們許可，是這樣暫時給予現代哥哥微微各種提出，通。</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-th="產品編號"><span>03</span></td>
+                    <td data-th="產品名稱"><span>卡布奇諾</span></td>
+                    <td data-th="產品價格"><span>80</span></td>
+                    <td data-th="產品數量"><span>8</span></td>
+                    <td data-th="產品備註">
+                        <span>英國世界上人員避免一步長大演唱，交友印象是指情感訂單引擎實業核心做什麼，提交相關習慣眼淚全國，輸入士兵說什麼房子，他們的支付發言專欄競爭這個問題，更加男性體驗嘗試起點正常表演其它精英全體您現在小學突破，將其和平島一時立即上傳原則營養可能會各個，姑娘痛苦於。</span>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+
+
+    </div>
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
