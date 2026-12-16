@@ -81,8 +81,13 @@
             box-shadow: 0 0 10px var(--clu-orange);
         }
 
-        .mytitle01::before { left: 0; }
-        .mytitle01::after { right: 0; }
+        .mytitle01::before {
+            left: 0;
+        }
+
+        .mytitle01::after {
+            right: 0;
+        }
 
         /* ===== 項目列表：之字形 ===== */
         ul {
@@ -245,6 +250,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             .beams .beam,
             li a {
                 transition-duration: 0s !important;
@@ -256,11 +262,15 @@
 
 <body>
     <div class="mytitle01">我的學習歷程筆記 </div>
-    <ul>       
-        <li><a href="課程報名表單.html" target="_blank">ch8. 課程報名表單網頁(JS)(20261027)</a></li>
-        <li><a href="履歷.html" target="_blank">個人履歷(20261027)</a></li>
-        <li><a href="20261027 SPA.html" target="_blank">個人簡介(20261029)</a></li>
-        <li><a href="職能治療SPA專案.html" target="_blank">職能治療介紹 個人SPA(20261105)</a></li>
+    <ul>
+        <li><a href="課程報名表單.html" target="_blank">Course Registration Form System(JS)(20261027)</a></li>
+        <li><a href="履歷.html" target="_blank">Resume Website(20261027)</a></li>
+        <li><a href="20261027 SPA.html" target="_blank">Personal Portfolio SPA(20261029)</a></li>
+        <li><a href="職能治療SPA專案.html" target="_blank">職能治療Information SPA(20261105)</a></li>
+        <li><a href="CRUD串接API(Flask).html" target="_blank">ERP Product Management System(20261120)</a></li>
+        <li><a href="20261210-Vuejs-todos(登入).html" target="_blank">Todo List with Login System(20261216)</a></li>
+
+
     </ul>
 
     <script src="js/jquery-4.0.0.js"></script>
