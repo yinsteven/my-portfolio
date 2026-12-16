@@ -70,7 +70,7 @@
                                 <!-- 尚未登入 -->
                                 <div v-if="!islogin">
                                     <button class="btn btn-outline-warning" data-bs-toggle="modal"
-                                        data-bs-target="#reigisterModal"
+                                        data-bs-target="#registerModal"
                                         style="color: #00f3ff; border-color: #00f3ff; box-shadow: 0 0 8px rgba(0, 243, 255, 0.3);"><i
                                             class="fa-brands fa-docker"></i>註冊</button>
                                     <button class="btn btn-outline-success" data-bs-toggle="modal"
@@ -97,8 +97,8 @@
             </div>
         </section>
 
-        <!-- reigisterModal -->
-        <div class="modal fade" id="reigisterModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
+        <!-- registerModal -->
+        <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
             data-bs-backdrop="static">
             <div class="modal-dialog  modal-lg modal-dialog-centered">
                 <div class="modal-content">
@@ -160,8 +160,8 @@
                         <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
                             data-bs-target="#loginModal">已經有帳號，直接登入</a>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                        <button type="button" class="btn btn-primary"
-                            :disabled="!(flagUsername && flagPassword)">確認</button>
+                        <button type="button" class="btn btn-primary" :disabled="!(flagUsername && flagPassword)"
+                            @click="register">確認</button>
                     </div>
                 </div>
             </div>
@@ -187,7 +187,7 @@
                     </div>
                     <div class="modal-footer">
                         <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
-                            data-bs-target="#reigisterModal">沒帳號?請註冊</a>
+                            data-bs-target="#registerModal">沒帳號?請註冊</a>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
                         <button type="button" class="btn btn-primary" @click="login">登入</button>
                     </div>
@@ -195,8 +195,7 @@
             </div>
         </div>
 
-        <div class="container" v-if="islogin
-    ">
+        <div class="container" v-if="islogin">
             <div class="display-4 mt-4 text-center fw-bold">{{ title }}</div>
             <div class="row">
                 <div class="col-12 py-3">
@@ -531,6 +530,49 @@
                             return
                         }
                     });
+                },
+                register() {
+                    const vm = this
+
+                    //確認欄位驗證成功
+                    if (!(vm.flagUsername && vm.flagPassword)) {
+                        return
+                    }
+
+                    //整理傳送的資料
+                    const mydata = {
+                        username: vm.registerUsername,
+                        password: vm.registerPassword,
+                        email: 'test@test.com'
+                    }
+
+                    //傳送至後端API執行註冊
+                    axios.post(`${vm.apiUrl}/member`, mydata)
+                        .then(function (response) {
+                            console.log(response);
+
+                            Swal.fire({
+                                title: "註冊成功",
+                                text: "註冊成功",
+                                icon: "success"
+                            });
+
+
+                            //關閉registermodal
+                            bootstrap.Modal.getInstance(document.getElementById("registerModal")).hide()
+
+                            //清空表單
+                            vm.registerUsername = ""
+                            vm.registerPassword = ""
+
+
+                        })
+                        .catch(function (error) {
+                            console.log(error);
+                        })
+                        .finally(function () {
+                            // always executed
+                        });
                 }
             },
             computed: {
