@@ -1,369 +1,1900 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>學習歷程首頁</title>
-    <link rel="stylesheet" href="myallcss.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>個人履歷</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/all.min.css">
+  <script>
+    // 在顯示頁面之前讀取上次的 FX 設定，避免關閉後仍看到開場。
+    const root = document.documentElement;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let preference;
+    try { preference = localStorage.getItem("steven-fx"); } catch { }
+    root.dataset.fx = reduced.matches || preference === "off" ? "off" : "on";
+  </script>
+  <style>
+    /* 主色、版心與通用按鈕 */
+    :root {
+      --y: #f9f500;
+      --k: #080a0e;
+      --c: #48f4fc;
+      --pad: max(6vw, (100vw - 1280px)/2);
+      --cut: polygon(0 0,
+          100% 0,
+          100% calc(100% - 14px),
+          calc(100% - 14px) 100%,
+          0 100%);
+      scroll-padding-top: 70px;
+      scrollbar-color: var(--y) var(--k);
+    }
 
-        :root {
-            --grid-blue: #6FC3DF;
-            --beam: #DFFEFF;
-            --cyan-glow: #00D4FF;
-            --clu-orange: #FF7A1A;
-            --void: #000000;
-            --panel: rgba(2, 14, 22, 0.88);
-            --text: #D6F4FF;
-            --step: 0.35s;
-        }
+    body {
+      font-family: Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+      background: var(--k);
+      color: white;
+      overflow-x: clip;
+    }
 
-        * {
-            box-sizing: border-box;
-        }
+    ::selection {
+      color: black;
+      background: var(--c);
+    }
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            padding: 56px 20px 80px;
-            font-family: 'Noto Sans TC', sans-serif;
-            color: var(--text);
-            background:
-                radial-gradient(ellipse at 50% -10%, rgba(0, 212, 255, 0.16), transparent 55%),
-                var(--void);
-            overflow-x: hidden;
-        }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-        /* 電路網格地板 */
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background-image:
-                linear-gradient(rgba(111, 195, 223, 0.10) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(111, 195, 223, 0.10) 1px, transparent 1px);
-            background-size: 48px 48px;
-            mask-image: radial-gradient(ellipse at 50% 30%, black 25%, transparent 78%);
-            -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 25%, transparent 78%);
-        }
+    a:hover {
+      color: var(--c);
+    }
 
-        .mytitle01 {
-            width: min(900px, 100%);
-            margin: 0 auto 64px;
-            padding: 26px 16px;
-            text-align: center;
-            font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
-            font-size: clamp(24px, 4.6vw, 40px);
-            font-weight: 700;
-            letter-spacing: 0.25em;
-            color: var(--beam);
-            text-shadow: 0 0 6px var(--cyan-glow), 0 0 22px rgba(0, 212, 255, 0.55);
-            border-top: 1px solid var(--grid-blue);
-            border-bottom: 1px solid var(--grid-blue);
-            box-shadow: 0 -6px 18px -10px var(--cyan-glow), 0 6px 18px -10px var(--cyan-glow);
-            position: relative;
-        }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
 
-        /* 標題兩端的光點 */
-        .mytitle01::before,
-        .mytitle01::after {
-            content: "";
-            position: absolute;
-            top: 50%;
-            width: 8px;
-            height: 8px;
-            margin-top: -4px;
-            background: var(--clu-orange);
-            box-shadow: 0 0 10px var(--clu-orange);
-        }
+    #navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+      background: var(--k);
+      border-bottom: 1px solid #343538;
+    }
 
-        .mytitle01::before {
-            left: 0;
-        }
+    #navbar .container,
+    #navbar .container-fluid {
+      max-width: none;
+      padding: 0;
+    }
 
-        .mytitle01::after {
-            right: 0;
-        }
+    #navbar,
+    .hero-copy,
+    #projects,
+    #timeline,
+    #contact,
+    body>.nav {
+      padding-inline: var(--pad);
+    }
 
-        /* ===== 項目列表：之字形 ===== */
-        ul {
-            position: relative;
-            width: min(960px, 100%);
-            margin: 0 auto;
-            padding: 0;
-            list-style: none;
-            counter-reset: node;
-        }
+    .navbar {
+      --bs-navbar-color: white;
+      --bs-navbar-active-color: var(--y);
+      --bs-navbar-hover-color: var(--y);
+      min-height: 70px;
+    }
 
-        li {
-            counter-increment: node;
-            margin: 0 0 58px;
-            position: relative;
-            z-index: 1;
-        }
+    .navbar-brand,
+    .navbar-brand:hover {
+      color: var(--y);
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 2px;
+    }
 
-        li:last-child {
-            margin-bottom: 0;
-        }
+    .navbar-brand:before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 18px;
+      background: repeating-linear-gradient(115deg,
+          var(--y) 0 5px,
+          transparent 5px 8px);
+      margin-right: 10px;
+    }
 
-        li a {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            width: 44%;
-            padding: 16px 20px;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 500;
-            line-height: 1.5;
-            letter-spacing: 0.04em;
-            overflow-wrap: anywhere;
-            color: var(--text);
-            background: var(--panel);
-            border: 1px solid rgba(111, 195, 223, 0.55);
-            box-shadow: inset 0 0 14px rgba(0, 212, 255, 0.06);
-            position: relative;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
-        }
+    .navbar-nav {
+      gap: 2vw;
+    }
 
-        li:nth-child(even) a {
-            margin-left: auto;
-        }
+    .navbar-nav a {
+      position: relative;
+      font-weight: bold;
+    }
 
-        /* 序號：依時間排序的節點 */
-        li a::before {
-            content: counter(node, decimal-leading-zero);
-            flex: none;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--grid-blue);
-            transition: color 0.2s ease, text-shadow 0.2s ease;
-        }
+    .navbar-nav a:after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--y);
+      transform: scaleX(0);
+      transition: 0.2s;
+    }
 
-        /* 角落亮片 */
-        li a::after {
-            content: "";
-            position: absolute;
-            top: -1px;
-            right: -1px;
-            width: 14px;
-            height: 14px;
-            border-top: 2px solid var(--beam);
-            border-right: 2px solid var(--beam);
-            opacity: 0.7;
-        }
+    .navbar-nav a:is(:hover, .active):after {
+      transform: scaleX(1);
+    }
 
-        /* 被光束照到的狀態 */
-        li a.lit {
-            color: var(--beam);
-            border-color: var(--beam);
-            box-shadow: 0 0 10px rgba(0, 212, 255, 0.7), inset 0 0 16px rgba(0, 212, 255, 0.18);
-        }
+    .navbar .d-flex {
+      font: 12px monospace;
+    }
 
-        li a.lit::before {
-            color: var(--beam);
-            text-shadow: 0 0 8px var(--cyan-glow);
-        }
+    .navbar-toggler {
+      filter: invert(1);
+    }
 
-        /* 發射器（被 hover 的項目）改為橘色 */
-        li a.emitter {
-            border-color: var(--clu-orange);
-            box-shadow: 0 0 12px rgba(255, 122, 26, 0.7), inset 0 0 16px rgba(255, 122, 26, 0.16);
-            transition-delay: 0s !important;
-        }
+    /* 首屏 */
+    #hero,
+    #projects,
+    #contact {
+      background: var(--y);
+      color: var(--k);
+      position: relative;
+    }
 
-        li a.emitter::before {
-            color: var(--clu-orange);
-            text-shadow: 0 0 8px var(--clu-orange);
-        }
+    #hero {
+      isolation: isolate;
+      overflow: hidden;
+    }
 
-        li a.emitter::after {
-            border-color: var(--clu-orange);
-        }
+    #hero:after,
+    #projects:after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 30px;
+      background: var(--k);
+      clip-path: polygon(0 35%,
+          14% 35%,
+          15% 0,
+          31% 0,
+          33% 80%,
+          67% 80%,
+          68% 40%,
+          86% 40%,
+          87% 0,
+          100% 0,
+          100% 100%,
+          0 100%);
+    }
 
-        li a:focus-visible {
-            outline: 2px solid var(--beam);
-            outline-offset: 4px;
-        }
+    .identity:after {
+      content: "";
+      width: 86px;
+      height: 18px;
+      background: repeating-linear-gradient(90deg,
+          black 0 1px,
+          transparent 1px 4px,
+          black 4px 7px,
+          transparent 7px 9px,
+          black 9px 11px,
+          transparent 11px 12px);
+    }
 
-        /* ===== 光線層 ===== */
-        .beams {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            overflow: visible;
-            pointer-events: none;
-            z-index: 0;
-        }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
 
-        .beams path {
-            fill: none;
-            stroke-linejoin: miter;
-        }
+    .actions>a,
+    .details,
+    .modal-footer button,
+    .imgbox button,
+    .modal-body a {
+      display: inline-block;
+      padding: 13px 22px;
+      font-weight: 800;
+      clip-path: var(--cut);
+      background: var(--k);
+      border: 0;
+      color: var(--y);
+      border-radius: 0;
+    }
 
-        .beams .base {
-            stroke: rgba(111, 195, 223, 0.28);
-            stroke-width: 1.5;
-        }
+    .actions>a+a {
+      background: transparent;
+      color: black;
+      border: 2px solid;
+      clip-path: none;
+      padding: 11px 21px;
+    }
 
-        .beams .beam {
-            stroke: var(--beam);
-            stroke-width: 3;
-            stroke-dasharray: 1 1;
-            stroke-dashoffset: 1;
-            filter: drop-shadow(0 0 3px var(--cyan-glow)) drop-shadow(0 0 9px var(--cyan-glow));
-            transition: stroke-dashoffset var(--step) linear;
-        }
+    .actions>a:first-child:after,
+    .details:after {
+      content: " ↗";
+      margin-left: 12px;
+    }
 
-        .beams .beam.on {
-            stroke-dashoffset: 0;
-        }
+    .actions ul {
+      font: bold 15px monospace;
+      margin-left: 6px;
+      text-decoration: underline;
+    }
 
-        /* 手機：單欄，光線沿左側垂直連接 */
-        @media screen and (max-width: 700px) {
-            body {
-                padding: 36px 14px 60px;
-            }
+    .actions a:hover,
+    #contact a:hover {
+      color: #004058;
+    }
 
-            .mytitle01 {
-                margin-bottom: 44px;
-                letter-spacing: 0.12em;
-            }
+    .actions>a:first-child:hover {
+      color: var(--c);
+    }
 
-            li {
-                margin-bottom: 36px;
-            }
+    /* 輪播，讓控制鍵避開左下角文字 */
+    #about {
+      padding: 5vw var(--pad);
+    }
 
-            li a,
-            li:nth-child(even) a {
-                width: calc(100% - 30px);
-                margin-left: 30px;
-                padding: 14px 14px;
-                font-size: 15px;
-            }
-        }
+    #about .container,
+    #timeline .container {
+      max-width: none;
+      padding: 0;
+    }
 
-        @media (prefers-reduced-motion: reduce) {
+    .carousel {
+      border: 1px solid #40464b;
+    }
 
-            .beams .beam,
-            li a {
-                transition-duration: 0s !important;
-                transition-delay: 0s !important;
-            }
-        }
-    </style>
+    .carousel-item {
+      height: clamp(540px, 45vw, 710px);
+      background: #101419;
+    }
+
+    .carousel-item img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .resume-caption {
+      inset: auto auto 5% 3%;
+      width: clamp(390px, 43%, 580px);
+      padding: 22px 26px;
+      text-align: left;
+      background: #03070bd1;
+      backdrop-filter: blur(5px);
+      border-left: 4px solid var(--y);
+      clip-path: var(--cut);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .resume-caption h2 {
+      font-size: clamp(20px, 1.8vw, 32px);
+      font-weight: 900;
+      color: var(--y);
+      margin: 10px 0 16px;
+    }
+
+    .resume-caption li {
+      padding-left: 14px;
+      position: relative;
+      margin-top: 7px;
+    }
+
+    .resume-caption li:before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      background: var(--c);
+      position: absolute;
+      left: 0;
+      top: 10px;
+    }
+
+    .resume-tag,
+    .tags {
+      color: var(--c);
+      font: bold 12px monospace;
+      letter-spacing: 1px;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+      opacity: 1;
+      inset: auto 3% 5% auto;
+      background: var(--y);
+      height: 46px;
+      width: 46px;
+    }
+
+    .carousel-control-prev {
+      right: calc(3% + 52px);
+    }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      filter: invert(1);
+      width: 22px;
+    }
+
+    .carousel-indicators {
+      inset: 18px 3% auto auto;
+      margin: 0;
+    }
+
+    .carousel-indicators .active {
+      background-color: var(--y);
+    }
+
+    /* 作品與共用視窗 */
+    #projects,
+    #timeline,
+    #contact {
+      padding-block: 6vw 8vw;
+    }
+
+    #projects h2,
+    #contact h2 {
+      font-size: clamp(36px, 4vw, 74px);
+      font-weight: 1000;
+      letter-spacing: -2px;
+      margin-bottom: 32px;
+    }
+
+    #projects h2:before,
+    #contact h2:before,
+    .timeline-section:before {
+      display: block;
+      font: bold 14px monospace;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    #projects h2:before {
+      content: "02 / SELECTED WORK";
+    }
+
+    .project-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-item {
+      background: var(--k);
+      color: white;
+      min-width: 0;
+      padding: 0 20px 24px;
+      display: flex;
+      flex-direction: column;
+      clip-path: var(--cut);
+      transition: transform 0.25s;
+    }
+
+    .project-item p {
+      display: none;
+    }
+
+    .cover {
+      position: relative;
+      overflow: hidden;
+      margin: 0 -20px 20px;
+      aspect-ratio: 16/9;
+      background: #111;
+    }
+
+    .project-number {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 1;
+      color: black;
+      background: var(--y);
+      font: bold 12px monospace;
+      letter-spacing: 1px;
+      padding: 4px 9px;
+    }
+
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: scale 0.4s;
+    }
+
+    .cover:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 94%, #52fbff88);
+      transform: translateY(-101%);
+    }
+
+    .project-item:hover {
+      transform: translateY(-6px);
+      box-shadow: inset 0 -4px var(--c);
+    }
+
+    .project-item:hover img {
+      scale: 1.055;
+      animation: bug 0.3s steps(2);
+    }
+
+    .project-item:hover .cover:after {
+      transform: translateY(110%);
+      transition: 0.7s;
+    }
+
+    .project-item h3 {
+      font-size: clamp(20px, 1.8vw, 30px);
+      font-weight: 800;
+      margin: 12px 0 26px;
+    }
+
+    .details,
+    .modal-footer button,
+    .imgbox button,
+    .modal-body a {
+      background: var(--y);
+      color: black;
+    }
+
+    .details {
+      margin-top: auto;
+    }
+
+    .project-item>a {
+      margin: 18px auto 0;
+      font-size: 14px;
+    }
+
+    [aria-disabled="true"]:not(.nav-link) {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .modal-content {
+      border-radius: 0;
+      border: 1px solid #51545b;
+      border-top: 4px solid var(--y);
+      background: var(--k);
+      --bs-modal-header-border-color: #383c40;
+    }
+
+    .modal h2,
+    .timeline-section .h2 {
+      color: var(--y);
+      font-size: clamp(22px, 2vw, 32px);
+      font-weight: bold;
+    }
+
+    .modal-body {
+      white-space: pre-line;
+      line-height: 1.9;
+      padding: 24px;
+    }
+
+    .modal-body p:first-letter {
+      color: var(--c);
+    }
+
+    .modal-backdrop.show {
+      opacity: 0.82;
+    }
+
+    /* 時間軸與聯絡資訊 */
+    .timeline-section {
+      position: relative;
+    }
+
+    .timeline-section:before {
+      content: "03 / TIMELINE";
+      color: var(--c);
+    }
+
+    .timeline-section-pointer>div {
+      padding-inline: 4%;
+    }
+
+    .timeline-section .h2 {
+      text-align: left !important;
+      line-height: 1.5;
+    }
+
+    .timeline-section p {
+      line-height: 1.9;
+      color: #c5ccd0;
+    }
+
+    .imgbox {
+      display: grid;
+      place-items: end center;
+      background-color: #101419;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      height: 300px;
+      padding-bottom: 14px;
+      clip-path: var(--cut);
+      border-left: 2px solid #3b4346;
+    }
+
+    .imgbox button {
+      padding: 8px 22px;
+      font-size: 14px;
+    }
+
+    #contact {
+      display: flex;
+      gap: 10vw;
+      flex-wrap: wrap;
+      line-height: 2;
+      overflow-wrap: anywhere;
+    }
+
+    #contact h2:before {
+      content: "04 / CONTACT";
+    }
+
+    #contact a {
+      text-decoration: underline;
+      font-weight: bold;
+    }
+
+    body>.nav {
+      flex-direction: row !important;
+      justify-content: space-between;
+      padding-block: 20px;
+    }
+
+    body>.nav a {
+      color: var(--y);
+    }
+
+    body>.nav .disabled {
+      color: #ccc;
+    }
+
+    /* 系統啟動、掃描線與短暫干擾 */
+    .boot,
+    .signal {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1100;
+    }
+
+    .boot {
+      background: var(--k);
+      color: var(--y);
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 20px;
+      font: bold 18px monospace;
+      letter-spacing: 3px;
+      animation: exit 1.8s forwards;
+    }
+
+    .boot span {
+      width: 230px;
+      height: 6px;
+      background: repeating-linear-gradient(110deg,
+          var(--y) 0 6px,
+          transparent 6px 9px);
+      transform-origin: left;
+      animation: load 1.35s steps(12);
+    }
+
+    .signal {
+      background: repeating-linear-gradient(#00000009 0 1px, transparent 1px 4px);
+    }
+
+    .tear .signal {
+      background: linear-gradient(transparent 25%,
+          #00ffff40 25% 26%,
+          transparent 26% 66%,
+          #fd00592b 66% 70%,
+          transparent 70%);
+      backdrop-filter: hue-rotate(45deg);
+      clip-path: polygon(0 22%,
+          100% 22%,
+          100% 27%,
+          0 27%,
+          0 65%,
+          100% 65%,
+          100% 71%,
+          0 71%);
+      animation: bug 0.3s steps(2);
+    }
+
+    .tear main,
+    .glitch,
+    .actions a:hover,
+    .details:hover,
+    .carousel-item.active .resume-caption,
+    .modal.show .modal-header {
+      animation: bug 0.3s steps(2);
+    }
+
+    .arrive {
+      animation: enter 0.55s ease-out;
+    }
+
+    @keyframes exit {
+
+      0%,
+      76% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    @keyframes load {
+      from {
+        transform: scaleX(0.01);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0.4;
+        translate: 0 24px;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0;
+      }
+    }
+
+    @keyframes bug {
+      18% {
+        translate: -5px 0;
+        filter: drop-shadow(4px 0 #ff0048) drop-shadow(-3px 0 cyan);
+      }
+
+      44% {
+        translate: 6px 1px;
+        opacity: 0.86;
+      }
+
+      72% {
+        translate: -2px 0;
+        text-shadow:
+          3px 0 cyan,
+          -2px 0 red;
+      }
+    }
+
+    /* 窄螢幕將輪播文案移到圖片下方 */
+    @media (max-width: 991px) {
+      .navbar .d-flex {
+        margin-left: auto;
+        margin-right: 14px;
+      }
+
+      .navbar-toggler {
+        order: 2;
+      }
+
+      .navbar-collapse {
+        order: 3;
+      }
+
+      .project-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #projects {
+        padding-bottom: 80px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .actions {
+        gap: 10px;
+      }
+
+      .actions>a {
+        padding: 12px 14px;
+        font-size: 14px;
+      }
+
+      .actions>a+a {
+        padding: 10px 12px;
+      }
+
+      #about {
+        padding-block: 32px;
+      }
+
+      .carousel-item {
+        height: auto;
+        background-size: 100% auto;
+        background-repeat: no-repeat;
+        background-position: top center;
+      }
+
+      .carousel-item img {
+        height: auto;
+        aspect-ratio: 16/9;
+      }
+
+      .carousel-item:has(img[hidden]):before {
+        content: "";
+        display: block;
+        aspect-ratio: 16/9;
+      }
+
+      .resume-caption {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        padding: 18px;
+        background: #11161a;
+        font-size: 14px;
+      }
+
+      .carousel-control-prev,
+      .carousel-control-next {
+        top: calc(49vw - 54px);
+        bottom: auto;
+      }
+
+      .carousel-indicators {
+        top: 0;
+      }
+
+      .project-list {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-section:after,
+      .timeline-section-pointer:before {
+        display: none;
+      }
+
+      .timeline-section-pointer {
+        gap: 20px;
+      }
+
+      #projects,
+      #timeline,
+      #contact {
+        padding-top: 48px;
+      }
+
+      #contact {
+        display: block;
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .navbar-brand {
+        font-size: 16px;
+        margin: 0;
+      }
+
+      .navbar .d-flex {
+        font-size: 10px;
+        margin-right: 6px;
+      }
+
+      .navbar-toggler {
+        padding: 4px;
+      }
+
+      .navbar-brand:before {
+        display: none;
+      }
+
+      .identity {
+        gap: 8px;
+        letter-spacing: 1px;
+      }
+
+      .identity:after {
+        width: 48px;
+      }
+
+      .nav-link {
+        padding-inline: 4px;
+      }
+    }
+
+    /* Bootstrap 的 d-block 預設會蓋過 hidden */
+    .carousel-item img[hidden] {
+      display: none !important;
+    }
+
+    .carousel-item:has(img:not([hidden])) {
+      background-image: none;
+    }
+
+    h1 {
+      letter-spacing: -0.035em;
+    }
+
+    h1 em {
+      letter-spacing: -0.055em;
+      -webkit-text-stroke: 0;
+    }
+
+    .hero-copy p,
+    .hero-copy h2 {
+      text-wrap: pretty;
+    }
+
+    /* 個人資料：左側頭像，右側履歷。 */
+    .hero-copy {
+      display: grid;
+      grid-template-columns: 30% minmax(0, 1fr);
+      align-items: center;
+      gap: 5%;
+      padding-block: clamp(55px, 6.5vw, 100px) clamp(86px, 8vw, 130px);
+      background: radial-gradient(#0002 0.65px, transparent 0.9px) 0 0/5px 5px;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      gap: 14px;
+      font: bold 13px monospace;
+      letter-spacing: 2px;
+    }
+
+    .avatar {
+      width: clamp(260px, 22vw, 300px);
+      aspect-ratio: 1;
+      background: var(--k);
+      color: var(--y);
+      clip-path: polygon(0 9%, 9% 0, 100% 0, 100% 89%, 89% 100%, 0 100%);
+      display: grid;
+      place-items: center;
+      padding: 6px;
+      position: relative;
+      font: italic 900 72px Arial;
+    }
+
+    .avatar img {
+      position: absolute;
+      inset: 6px;
+      width: calc(100% - 12px);
+      height: calc(100% - 12px);
+      object-fit: cover;
+      object-position: center 35%;
+      clip-path: inherit;
+    }
+
+    .avatar:after {
+      content: "";
+      position: absolute;
+      inset: 15px;
+      border: 2px solid var(--y);
+      mask:
+        conic-gradient(at 18px 18px, transparent 0 75%, #000 0) 0 0/100% 100%,
+        conic-gradient(at calc(100% - 18px) calc(100% - 18px),
+          transparent 25%,
+          #000 25% 50%,
+          transparent 50%);
+    }
+
+    h1 {
+      font-size: clamp(48px, 6.6vw, 100px);
+      font-weight: 1000;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      margin: 0 0 22px;
+    }
+
+    h1 em {
+      font-family: Arial, sans-serif;
+      font-weight: 900;
+    }
+
+    .hero-copy h2 {
+      font-size: clamp(18px, 1.6vw, 26px);
+      font-weight: 900;
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+
+    .hero-copy p {
+      line-height: 1.9;
+      max-width: 680px;
+      margin: 18px 0 30px;
+      text-wrap: pretty;
+    }
+
+    .navbar .d-flex a,
+    .navbar .d-flex a:hover {
+      color: white;
+      display: flex;
+      font-size: 12px;
+    }
+
+    #fx {
+      border: 1px solid #999;
+      background: transparent;
+      color: var(--y);
+      padding: 7px 4px;
+      width: 76px;
+      font: bold 12px monospace;
+      margin-right: 20px;
+    }
+
+    #fx[aria-pressed="false"] {
+      color: #ccc;
+    }
+
+    .boot small {
+      font: 12px monospace;
+      color: var(--c);
+      letter-spacing: 1px;
+    }
+
+    /* 可逆的時間軸：進度和節點位置由捲動距離決定。 */
+    .timeline-section {
+      --axis: 50%;
+      --line: #394044;
+    }
+
+    .track {
+      position: absolute;
+      left: var(--axis);
+      width: 2px;
+      top: 48px;
+      bottom: 28px;
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+
+    .track span {
+      display: block;
+      background: var(--y);
+      height: var(--progress, 0%);
+      box-shadow: 0 0 10px #ffed0077;
+      position: relative;
+    }
+
+    .track span:after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -2px;
+      width: 6px;
+      height: 22px;
+      background: var(--c);
+      box-shadow: 0 0 15px cyan;
+    }
+
+    .timeline-section-pointer {
+      position: relative;
+      align-items: center;
+      margin-inline: 0;
+      padding-block: 18px;
+      --direction: -48px;
+    }
+
+    .timeline-section-pointer.flex-row-reverse {
+      --direction: 48px;
+    }
+
+    .timeline-section-pointer:before,
+    .present:before {
+      position: absolute;
+      content: "";
+      width: 14px;
+      height: 14px;
+      padding: 0;
+      top: 50%;
+      left: var(--axis);
+      transform: translate(-50%, -50%) rotate(45deg);
+      background: var(--k);
+      border: 2px solid #757d83;
+      z-index: 1;
+      display: block;
+    }
+
+    .lit:before,
+    .present:before {
+      background: var(--y);
+      border-color: var(--y);
+      box-shadow: 0 0 14px #f9f500a6;
+    }
+
+    .lit:after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: var(--axis);
+      padding: 0;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--c);
+      border-radius: 50%;
+      animation: ring 0.8s ease-out forwards;
+    }
+
+    @keyframes ring {
+      from {
+        transform: translate(-50%, -50%) scale(0.6);
+      }
+
+      to {
+        transform: translate(-50%, -50%) scale(3);
+        opacity: 0;
+      }
+    }
+
+    .log-number {
+      color: var(--c);
+      font: bold 13px monospace;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .revealed>div {
+      animation: slideLog 0.58s ease-out;
+    }
+
+    @keyframes slideLog {
+      from {
+        translate: var(--direction);
+        opacity: 0.25;
+        filter: drop-shadow(6px 0 #ff175f);
+      }
+
+      to {
+        translate: 0;
+        opacity: 1;
+      }
+    }
+
+    #timeline {
+      overflow: clip;
+    }
+
+    .present {
+      position: relative;
+      text-align: center;
+      padding-top: 54px;
+      font: bold 14px monospace;
+      color: var(--c);
+      letter-spacing: 1px;
+    }
+
+    .present:before {
+      top: 22px;
+      animation: live 2s ease-in-out infinite alternate;
+    }
+
+    .present:after {
+      content: "_";
+      animation: live 1s steps(2) infinite alternate;
+    }
+
+    @keyframes live {
+      to {
+        opacity: 0.45;
+      }
+    }
+
+    .imgbox {
+      position: relative;
+      overflow: hidden;
+      transition:
+        box-shadow 0.3s,
+        background-size 0.4s;
+    }
+
+    .imgbox:is(:hover, :focus-within) {
+      background-size: cover;
+      box-shadow: inset 0 0 0 2px var(--y);
+    }
+
+    .imgbox:after {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+      inset: 0;
+      background: linear-gradient(transparent 86%, #47fbff52 99%, var(--c));
+      transform: translateY(-101%);
+    }
+
+    .imgbox:hover:after {
+      transform: translateY(110%);
+      transition: 0.75s;
+    }
+
+    .imgbox button {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (hover: hover) {
+      html[data-fx="on"] .imgbox:not(:hover, :focus-within) button {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      .imgbox button {
+        transition: 0.25s;
+      }
+    }
+
+    /* 多層錯位只複製圖片的可見切片。 */
+    .cover .slice {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      animation: split 0.42s steps(3) forwards;
+    }
+
+    @keyframes split {
+
+      0%,
+      60% {
+        translate: var(--shift);
+        filter: hue-rotate(55deg);
+      }
+
+      30% {
+        translate: calc(var(--shift) * -0.6);
+      }
+
+      100% {
+        translate: 0;
+        opacity: 0;
+      }
+    }
+
+    .glitch,
+    .tear main {
+      animation: burst var(--speed, 0.48s) steps(2);
+    }
+
+    @keyframes burst {
+      12% {
+        translate: -14px;
+        filter: drop-shadow(10px 0 cyan) drop-shadow(-9px 0 #ff1658);
+      }
+
+      29% {
+        translate: 18px;
+        opacity: 0.84;
+      }
+
+      40%,
+      100% {
+        translate: 0;
+        filter: none;
+      }
+
+      68% {
+        translate: -9px;
+        filter: drop-shadow(8px 1px #ff0040) drop-shadow(-10px 0 cyan);
+      }
+
+      78% {
+        translate: 6px;
+      }
+    }
+
+    @media (max-width: 991px) {
+      .hero-copy {
+        grid-template-columns: 260px 1fr;
+        gap: 4%;
+      }
+
+      h1 {
+        font-size: 5.6vw;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero-copy {
+        display: block;
+        padding-block: 32px 64px;
+      }
+
+      .identity {
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .avatar {
+        width: clamp(168px, 50vw, 230px);
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 11vw;
+        margin-bottom: 15px;
+      }
+
+      .hero-copy h2 {
+        text-align: center;
+      }
+
+      .actions {
+        justify-content: center;
+      }
+
+      .timeline-section {
+        --axis: 9px;
+      }
+
+      .timeline-section-pointer {
+        padding-left: 24px;
+      }
+
+      .timeline-section-pointer>div {
+        padding: 0 0 0 10px;
+      }
+
+      .present {
+        text-align: left;
+        padding: 18px 0 10px 34px;
+        font-size: 12px;
+      }
+
+      #fx {
+        width: 68px;
+        white-space: nowrap;
+        margin-right: 12px;
+        font-size: 11px;
+      }
+
+      .navbar .d-flex a {
+        font-size: 10px;
+      }
+    }
+
+    /* FX 關閉時，所有內容保持可見，避免觸發動畫。 */
+    html[data-fx="off"],
+    html[data-fx="off"] *,
+    html[data-fx="off"] *:before,
+    html[data-fx="off"] *:after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+
+    html[data-fx="off"] :is(.boot, .signal),
+    html[data-fx="off"] :is(.lit, .track span, .imgbox, .cover):after {
+      display: none;
+    }
+
+    html[data-fx="off"] :is(.project-item, .cover img, .imgbox button) {
+      transform: none;
+      scale: 1;
+    }
+
+    html[data-fx="off"] .imgbox {
+      background-size: cover;
+    }
+  </style>
 </head>
 
 <body>
-    <div class="mytitle01">我的學習歷程筆記 </div>
-    <ul>
-        <li><a href="職能治療SPA專案.html" target="_blank">職能治療Information SPA(20261105)</a></li>
-        <li><a href="CRUD串接API(Flask).html" target="_blank">ERP Product Management System(20261120)</a></li>
-        <li><a href="20261210-Vuejs-todos(登入).html" target="_blank">Todo List with Login System(20261216)</a></li>
-        <li><a href="Steven-Resume-v2.html" target="_blank">Course Registration Form System(JS)(20261027)</a></li>
+  <div class="boot" aria-hidden="true">SY // SYSTEM INIT<span></span><small>INITIALIZING SYSTEM...</small></div>
+  <div class="signal" aria-hidden="true"></div>
+
+  <!-- 1. Navbar 導覽列 -->
+  <section id="navbar">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg ">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">尹相睿</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#">關於我</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#about">核心技能</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#projects">作品集</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#contact">聯絡我</a>
+              </li>
+            </ul>
+          </div>
+          <div class="d-flex justify-content-end align-items-center">
+            <button id="fx" type="button" aria-pressed="true">FX [ON]</button>
+            <a href="https://www.instagram.com/yinsteven/?hl=zh-tw" class="text-decoration-none me-3 social-instagram"
+              aria-label="Instagram">
+              <i class="fa-brands fa-instagram fa-2x" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.facebook.com/steven.yin.7" class="text-decoration-none social-facebook"
+              aria-label="Facebook">
+              <i class="fa-brands fa-facebook fa-2x" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+      </nav>
+    </div>
+  </section>
 
 
-    </ul>
+  <main>
 
-    <script src="js/jquery-4.0.0.js"></script>
-    <script>
-        (function () {
-            var NS = 'http://www.w3.org/2000/svg';
-            var STEP = 0.35; // 每一段光線的行進秒數，需與 CSS --step 一致
-            var ul = document.querySelector('ul');
-            var links = Array.prototype.slice.call(ul.querySelectorAll('li a'));
-            var svg = document.createElementNS(NS, 'svg');
-            svg.setAttribute('class', 'beams');
-            svg.setAttribute('aria-hidden', 'true');
-            ul.insertBefore(svg, ul.firstChild);
-            var beams = [];
+    <!-- 2. Hero Section 首屏視覺 / 個人定位 -->
+    <section id="hero">
+      <div class="hero-copy">
+        <div class="identity">
+          <span class="avatar"><b aria-hidden="true">SY</b><img src="images/S__140853290.jpg" alt="個人照片"></span>
+          <span>PORTFOLIO &nbsp; // &nbsp; 2026</span>
+        </div>
+        <div class="bio">
+          <h1>尹相睿 <em>Steven</em></h1>
+          <h2>全端工程師 ｜ 具備跨域實務視野的系統開發者</h2>
+          <p>熟悉前後端開發與資料庫設計，具備 RESTful API 串接與自動化爬蟲實作經驗。重視程式碼的可讀性與系統穩定度，致力於透過技術優化日常工作流程。</p>
+          <div class="actions"><a href="#projects">查看作品集</a>
+            <a href="#contact">聯絡我</a>
+            <!-- 社群連結 -->
+            <ul>
+              <li><a href="https://github.com/yinsteven/my-portfolio">GitHub</a></li>
 
-            function box(el) {
-                var u = ul.getBoundingClientRect();
-                var r = el.getBoundingClientRect();
-                return {
-                    left: r.left - u.left,
-                    right: r.right - u.left,
-                    top: r.top - u.top,
-                    cx: r.left - u.left + r.width / 2,
-                    cy: r.top - u.top + r.height / 2
-                };
-            }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            function addPath(d, cls) {
-                var p = document.createElementNS(NS, 'path');
-                p.setAttribute('d', d);
-                p.setAttribute('class', cls);
-                p.setAttribute('pathLength', '1');
-                svg.appendChild(p);
-                return p;
-            }
+    <!-- 3. About & Skills 關於我與核心技能 -->
+    <section id="about">
+      <div class="container">
+        <div id="carouselExampleIndicators" class="carousel slide">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
+              aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+              aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+              aria-label="Slide 3"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="images/兒童職能治療室午後示範-3.avif" class="d-block w-100" alt="">
+              <div class="carousel-caption resume-caption">
+                <span class="resume-tag">01 / ABOUT ME</span>
+                <h2>具備跨域視野的系統開發者</h2>
 
-            function draw() {
-                while (svg.firstChild) svg.removeChild(svg.firstChild);
-                beams = [];
-                var mobile = window.matchMedia('(max-width: 700px)').matches;
-                for (var i = 0; i < links.length - 1; i++) {
-                    var a = box(links[i]);
-                    var b = box(links[i + 1]);
-                    var d;
-                    if (mobile) {
-                        // 從目前項目左緣出發，沿左側軌道向下，再射入下一項
-                        d = 'M' + a.left + ' ' + a.cy + 'H10V' + b.cy + 'H' + b.left;
-                    } else {
-                        // 水平射出 → 在下一項正上方的「鏡面」轉 90° → 垂直射入
-                        var sx = a.cx < b.cx ? a.right : a.left;
-                        d = 'M' + sx + ' ' + a.cy + 'H' + b.cx + 'V' + b.top;
-                    }
-                    addPath(d, 'base');
-                    beams.push(addPath(d, 'beam'));
-                }
-            }
 
-            function fire(from) {
-                links.forEach(function (l, k) {
-                    if (k < from) return;
-                    l.style.transitionDelay = (k - from) * STEP + 's';
-                    l.classList.add('lit');
-                    if (k === from) l.classList.add('emitter');
-                });
-                beams.forEach(function (p, k) {
-                    if (k < from) return;
-                    p.style.transitionDelay = (k - from) * STEP + 's';
-                    p.classList.add('on');
-                });
-            }
+                <ul>
+                  <li>過去 7 年臨床工作經驗，培養了需求觀察、邏輯拆解與跨團隊溝通能力</li>
+                  <li>重視「使用者真正需要什麼」，習慣從實際流程痛點出發來設計功能與介面</li>
+                  <li>目前專注於全端網頁開發，追求程式碼的可讀性與系統穩定度</li>
+                </ul>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/暮色中的程式專注-1.avif" class="d-block w-100" alt="">
+              <div class="carousel-caption resume-caption">
+                <span class="resume-tag">01 / ABOUT ME</span>
+                <h2>前後端與資料庫技術棧</h2>
 
-            function cease() {
-                links.forEach(function (l) {
-                    l.style.transitionDelay = '0s';
-                    l.classList.remove('lit', 'emitter');
-                });
-                beams.forEach(function (p) {
-                    p.style.transitionDelay = '0s';
-                    p.classList.remove('on');
-                });
-            }
 
-            links.forEach(function (l, i) {
-                l.addEventListener('mouseenter', function () { fire(i); });
-                l.addEventListener('mouseleave', cease);
-                l.addEventListener('focus', function () { fire(i); });
-                l.addEventListener('blur', cease);
-            });
+                <ul>
+                  <li>前端開發： HTML5、CSS3、Bootstrap、JavaScript、jQuery、AJAX、Vue.js</li>
+                  <li>後端與資料庫： Python、Flask、MySQL、SQLite</li>
+                  <li>工具與實作： Git / GitHub、RESTful API 串接、自動化爬蟲（Requests / BeautifulSoup）</li>
+                </ul>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/會議室裡的使用者流程討論-2.avif" class="d-block w-100" alt="">
+              <div class="carousel-caption resume-caption">
+                <span class="resume-tag">01 / ABOUT ME</span>
+                <h2>從需求分析到落地實作</h2>
 
-            draw();
-            window.addEventListener('resize', draw);
-            window.addEventListener('load', draw);
-            if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
-        })();
-    </script>
+
+                <ul>
+                  <li>自動化思維： 擅長透過程式與工具減少重複性人工操作，提升日常流程效率</li>
+                  <li>持續迭代： 習慣先做出可運作的核心功能，再透過重構與除錯持續優化效能</li>
+                  <li>目標方向： 尋找能穩定深耕的全端／後端或企業系統開發角色，與團隊一同解決真實問題</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 4. Projects 精選作品集 -->
+    <section id="projects">
+      <h2>精選作品集</h2>
+      <ul class="project-list">
+        <li class="project-item">
+          <div class="cover">
+            <img src="images/image.avif" alt="作品 1">
+          </div>
+          <span class="tags">HTML · CSS · JAVASCRIPT</span>
+          <h3>職能治療SPA專案 </h3>
+          <p class="project-tech">使用技術：HTML、CSS、JAVASCRIPT</p>
+          <p class="project-description">專案簡介：前端SPA網站專案實作，是我的第一份完整專案，我當時花了近3天才完成XD，後來就越做越快了</p>
+          <button class="details" type="button">查看詳細資訊</button>
+          <a href="職能治療SPA專案.html" target="_blank" rel="noopener noreferrer">作品連結-></a>
+
+        </li>
+        <li class="project-item">
+          <div class="cover">
+            <img src="images/image (1).avif" alt="作品 2">
+          </div>
+          <span class="tags">AJAX · REST API · CRUD</span>
+          <h3>ERP Product Management System</h3>
+          <p class="project-tech">使用技術：- HTML5、CSS3
+            - Bootstrap 5（RWD 響應式設計）
+            - JavaScript、jQuery
+            - AJAX（非同步資料傳輸）
+            - SweetAlert2（互動提示視窗）
+            - Font Awesome（圖示庫）
+            後端與資料處理
+            - RESTful API 串接
+            - JSON 資料交換
+            - HTTP GET、PATCH、DELETE 請求
+            - 動態資料渲染與分頁功能</p>
+          <p class="project-description">專案簡介：- CRUD 產品資料管理
+            - 產品新增、查詢、更新、刪除
+            - 庫存統計與狀態判斷
+            - 表單驗證與 Modal 彈出視窗
+            - RWD 手機版表格排版</p>
+          <p class="project-description">PS. 目前此專案有問題，還在持續修改中~~</p>
+          <button class="details" type="button">查看詳細資訊</button>
+          <a href="CRUD串接API(Flask).html" target="_blank" rel="noopener noreferrer">作品連結-></a>
+        </li>
+        <li class="project-item">
+          <div class="cover"><!-- 填入圖片路徑後，移除下一行的註解符號 -->
+            <img src="images/image7777.avif" alt="作品 3">
+          </div>
+          <span class="tags">VUE 3 · FLASK · AXIOS</span>
+          <h3>Todo List with Login System</h3>
+          <p class="project-tech">使用技術：前端技術
+            - HTML5：網頁結構
+            - CSS3：自訂樣式
+            - Bootstrap 5：RWD、導覽列、Modal、表單及版面配置
+            - JavaScript ES6：事件處理、陣列操作、非同步程式
+            - Vue 3：資料綁定、條件渲染、事件處理、Computed、Watch
+            - Axios：呼叫後端 API
+            - SweetAlert2：登入、註冊、登出提示視窗
+            - Font Awesome：圖示套件
+            後端與資料處理
+            - Flask RESTful API：會員登入、註冊、登出及 Token 驗證
+            - RESTful API：透過 HTTP POST、GET 與後端交換資料
+            - JSON：前後端資料傳輸格式
+            - Cookie：儲存登入憑證
+            - LocalStorage：儲存登入憑證
+            - Auth-Token：會員身分驗證機制</p>
+          <p class="project-description">專案簡介：具備 Vue 3 前端互動功能，透過 Axios 串接 Flask RESTful API，實作會員註冊、登入、登出及 Token 身分驗證，並運用
+            Vue
+            資料綁定、Computed、Watch 等功能，完成 Todo List 新增、編輯、刪除、狀態篩選及任務統計。
+          </p>
+          <p class="project-description">若欲預覽此專案，可使用以下測試帳號登入（亦支援自行註冊）：
+
+            管理員 (Admin)：帳號 admin ／ 密碼 admin
+
+            一般使用者：帳號 steven02 ／ 密碼 123456
+
+            (註：此為展示用測試帳號。因部署於免費主機方案，首次喚醒後端 API 約需等待 10 秒，請稍候。)
+          </p>
+          <button class="details" type="button">查看詳細資訊</button>
+          <a href="20261210-Vuejs-todos(登入).html" target="_blank" rel="noopener noreferrer">作品連結-></a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. Timeline 經歷與學習時間軸 -->
+    <section id="timeline">
+      <div class="container">
+        <div class="timeline-section">
+          <div class="track" aria-hidden="true"><span></span></div>
+          <div class="row mt-3 align-items-center timeline-section-pointer">
+            <div class="col-md-6">
+              <div class="imgbox bg-img roller-r" style="background-image: url(images/職能治療中的專注互動.avif);">
+                <div class="rollerbox-r">
+                  <button class="btn btn-success">查看更多</button>
+                </div>
+              </div>
+
+            </div>
+            <div class="col-md-6 ">
+              <div class="h2 fw-900 text-center">臨床實務與團隊帶領（2019 – 2026）</div>
+              <p>畢業後投入職能治療領域約 7 年，期間曾擔任兒童治療組組長。這段經歷培養了我細膩的需求觀察力、跨團隊溝通協調與拆解問題的能力</p>
+            </div>
+          </div>
+          <div class="row mt-3 flex-row-reverse timeline-section-pointer">
+            <div class="col-md-6">
+              <div class="imgbox roller-l" style="background-image: url(images/生日蛋糕旁的網頁草圖.avif);">
+                <div class="rollerbox-l">
+                  <button class="btn btn-success">查看更多</button>
+                </div>
+              </div>
+
+            </div>
+            <div class="col-md-6">
+              <div class="h2 fw-900 text-center">轉換跑道的起點（2026.08</div>
+              <p>在生日當天許下新目標，希望能挑戰更具成長性與延伸空間的領域，於是正式決定跳出舒適圈，全心投入資訊科技產業
+              </p>
+            </div>
+          </div>
+          <div class="row mt-3 timeline-section-pointer">
+            <div class="col-md-6">
+              <div class="imgbox roller-r" style="background-image: url(images/第三章：台灣職訓全端實作.avif);">
+                <div class="rollerbox-r">
+                  <button class="btn btn-success">查看更多</button>
+                </div>
+              </div>
+
+            </div>
+            <div class="col-md-6">
+              <div class="h2 fw-900 text-center">全端密集訓練（2026.09 – 2026.12）</div>
+              <p>參與為期 3 個月的「全端程式設計與專案實作班」密集培訓，從零開始建立前後端開發、API 串接與資料庫設計的實戰能力
+              </p>
+            </div>
+          </div>
+          <div class="row mt-3 flex-row-reverse timeline-section-pointer">
+            <div class="col-md-6">
+              <div class="imgbox roller-l" style="background-image: url(images/在家打磨網站作品集.avif);">
+                <div class="rollerbox-l">
+                  <button class="btn btn-success">查看更多</button>
+                </div>
+              </div>
+
+            </div>
+            <div class="col-md-6">
+              <div class="h2 fw-900 text-center">結訓與持續進化（2026.12.16）</div>
+              <p>順利完成訓練並結訓。從當初一行程式都不會寫的門外漢，蛻變成能夠獨立完成專案的開發者，未來也將持續精進技術，迎接更多挑戰
+              </p>
+            </div>
+          </div>
+          <div class="present">CAREER STATUS : IN PROGRESS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact 聯絡資訊 -->
+    <section id="contact">
+      <h2>聯絡我</h2>
+      <ul>
+        <li>歡迎面試邀約、技術交流或任何開發機會，期待與您進一步聯繫</li>
+        <li>Email：<a href="mailto:stevenyin011002@gmail.com">stevenyin011002@gmail.com</a></li>
+        <li>GitHub：<a href="https://github.com/yinsteven/my-portfolio">yinsteven ↗</a></li>
+        <li>所在地：台中市北區</li>
+        <li>求職狀態：可配合面試／一週內可報到</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- 7. Footer 頁尾 -->
+  <ul class="nav flex-column">
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="#hero">回到頂端</a>
+    </li>
+
+
+    <li class="nav-item">
+      <a class="nav-link disabled" aria-disabled="true">copyright @尹相睿</a>
+    </li>
+  </ul>
+
+
+  <!-- 全部作品共用同一個視窗 -->
+  <div class="modal fade" id="viewer" tabindex="-1" aria-labelledby="viewer-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="viewer-title"></h2>
+          <button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="關閉"></button>
+        </div>
+        <div class="modal-body"></div>
+        <div class="modal-footer"><button data-bs-dismiss="modal">關閉</button></div>
+      </div>
+    </div>
+  </div>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script>
+    // 缺少原圖時顯示備用圖。原始 src 不用修改。
+    document.querySelectorAll("img").forEach((img) => {
+      function missing() {
+        img.hidden = true;
+      }
+      img.addEventListener("error", missing);
+      if (img.complete && !img.naturalWidth) missing();
+    });
+    const viewer = document.querySelector("#viewer");
+    const modal = new bootstrap.Modal(viewer);
+    const title = viewer.querySelector("h2"),
+      content = viewer.querySelector(".modal-body");
+    function showDetails(trigger, heading, ...parts) {
+      title.textContent = heading.dataset.original || heading.textContent;
+      content.replaceChildren(...parts);
+      viewer.addEventListener(
+        "hidden.bs.modal",
+        () => trigger.focus({ preventScroll: true }),
+        { once: true },
+      );
+      modal.show(trigger);
+    }
+    // 依清單順序編號，直接使用 li 內的原文與連結。
+    document.querySelectorAll(".project-item").forEach((card, index) => {
+      const number = document.createElement("span");
+      number.className = "project-number";
+      card.querySelector(".cover").append(number);
+      number.textContent =
+        "PROJECT_" + String(index + 1).padStart(2, "0");
+      const link = card.querySelector("a");
+      if (["t", "", null, "#"].includes(link.getAttribute("href"))) {
+        link.removeAttribute("href");
+        link.setAttribute("aria-disabled", "true");
+        link.title = "作品網址待補";
+      }
+      const button = card.querySelector(".details");
+      button.addEventListener("click", () => {
+        const paragraphs = Array.from(card.querySelectorAll("p"), (p) => {
+          const copy = document.createElement("p");
+          copy.textContent = p.textContent.trim().replace(/\n\s+/g, "\n");
+          return copy;
+        });
+        showDetails(
+          button,
+          card.querySelector("h3"),
+          ...paragraphs,
+          link.cloneNode(true),
+        );
+      });
+    });
+    document.querySelectorAll(".timeline-section-pointer").forEach((row) => {
+      const btn = row.querySelector("button");
+      btn.onclick = () =>
+        showDetails(
+          btn,
+          row.querySelector(".h2"),
+          row.querySelector("p").cloneNode(true),
+        );
+    });
+    // 手機選取導覽項目後，收起選單。
+    const menu = document.querySelector(".navbar-collapse");
+    menu.onclick = () =>
+      bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+    const links = [...menu.querySelectorAll("a")];
+    function highlight() {
+      const active =
+        links
+          .filter(
+            (a) =>
+              document.querySelector(a.hash || "#hero").getBoundingClientRect()
+                .top <=
+              innerHeight * 0.45,
+          )
+          .pop() || links[0];
+      links.forEach((a) => {
+        a.classList.toggle("active", active === a);
+        if (a === active) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    highlight();
+    addEventListener("scroll", highlight, { passive: true });
+    // 統一管理動態效果，尊重系統的減少動態偏好。
+    const fx = document.querySelector("#fx");
+    const enabled = () => root.dataset.fx === "on";
+    const decoding = new Map();
+    const boot = document.querySelector(".boot");
+    function syncFX() {
+      fx.textContent = enabled() ? "FX [ON]" : "FX [OFF]";
+      fx.setAttribute("aria-pressed", String(enabled()));
+      fx.title = reduced.matches ? "裝置已開啟減少動態效果" : "切換動態效果";
+      fx.disabled = reduced.matches;
+      if (!enabled()) {
+        boot.remove();
+        document.body.classList.remove("tear");
+        document
+          .querySelectorAll(".glitch")
+          .forEach((el) => el.classList.remove("glitch"));
+        document.querySelectorAll(".slice").forEach((el) => el.remove());
+        decoding.forEach((timer, el) => {
+          clearInterval(timer);
+          el.textContent = el.dataset.original;
+        });
+        decoding.clear();
+      }
+    }
+    fx.onclick = () => {
+      preference = enabled() ? "off" : "on";
+      root.dataset.fx = preference;
+      try {
+        localStorage.setItem("steven-fx", preference);
+      } catch { }
+      syncFX();
+    };
+    reduced.addEventListener("change", () => {
+      root.dataset.fx = reduced.matches || preference === "off" ? "off" : "on";
+      syncFX();
+    });
+    syncFX();
+    // 開場與解碼。保留原文供輔助閱讀器及視窗標題使用。
+    function decode(el, pattern) {
+      if (!enabled() || decoding.has(el)) return;
+      const text = el.textContent;
+      el.dataset.original = text;
+      el.setAttribute("aria-label", text);
+      let step = 0;
+      const chars = "0123456789%#@+";
+      const timer = setInterval(() => {
+        step++;
+        el.textContent = Array.from(text, (ch, i) =>
+          pattern.test(ch) && i / text.length > step / 12
+            ? chars[Math.floor(Math.random() * chars.length)]
+            : ch,
+        ).join("");
+        if (step >= 12) {
+          clearInterval(timer);
+          el.textContent = text;
+          decoding.delete(el);
+        }
+      }, 48);
+      decoding.set(el, timer);
+    }
+    if (enabled()) {
+      ["LOADING USER PROFILE...", "LOADING PROJECTS...", "ACCESS GRANTED_"].forEach(
+        (msg, i) =>
+          setTimeout(
+            () => (boot.querySelector("small").textContent = msg),
+            365 * (i + 1),
+          ),
+      );
+      setTimeout(() => {
+        boot.remove();
+        decode(document.querySelector("h1 em"), /[a-z]/i);
+      }, 1800);
+    }
+    // 依節點的實際高度更新進度，反向捲動也同步。
+    const timeline = document.querySelector(".timeline-section");
+    const track = timeline.querySelector(".track");
+    const rows = [...timeline.querySelectorAll(".timeline-section-pointer")];
+    rows.forEach((row, i) => {
+      const label = document.createElement("div");
+      label.className = "log-number";
+      label.textContent = "LOG_" + String(i + 1).padStart(2, "0");
+      row.querySelector(".h2").before(label);
+    });
+    function progress() {
+      const rect = track.getBoundingClientRect();
+      const guide = innerHeight * 0.63;
+      const distance = Math.min(rect.height, Math.max(0, guide - rect.top));
+      track.style.setProperty("--progress", distance + "px");
+      rows.forEach((row) => {
+        const box = row.getBoundingClientRect();
+        row.classList.toggle("lit", box.top + box.height / 2 <= guide);
+      });
+    }
+    let queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        progress();
+        queued = false;
+      });
+    }
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    new ResizeObserver(schedule).observe(timeline);
+    progress();
+    const reveal = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) return;
+          if (target.matches(".project-item")) {
+            target.classList.add("arrive");
+            decode(target.querySelector(".project-number"), /[A-Z0-9]/);
+          }
+          else {
+            target.classList.add("revealed");
+            decode(target.querySelector(".h2"), /[0-9]/);
+            decode(target.querySelector(".log-number"), /[A-Z0-9]/);
+          }
+          reveal.unobserve(target);
+        });
+      },
+      { threshold: 0.12 },
+    );
+    document
+      .querySelectorAll(".timeline-section-pointer,.project-item")
+      .forEach((el) => reveal.observe(el));
+    // 日後放入封面圖片即可自動套用切片效果。
+    document.querySelectorAll(".project-item").forEach((card) => {
+      card.addEventListener("pointerenter", () => {
+        const cover = card.querySelector(".cover");
+        const img = cover.querySelector("img:not(.slice)");
+        if (!enabled() || !img?.naturalWidth || cover.querySelector(".slice"))
+          return;
+        for (let i = 0; i < 6; i++) {
+          const part = img.cloneNode(false);
+          part.className = "slice";
+          part.alt = "";
+          part.removeAttribute("id");
+          part.style.clipPath =
+            "inset(" + (6 + i * 15) + "% 0 " + (86 - i * 15) + "% 0)";
+          part.style.setProperty(
+            "--shift",
+            (i % 2 ? -1 : 1) * (15 + Math.random() * 20) + "px",
+          );
+          cover.append(part);
+          setTimeout(() => part.remove(), 460);
+        }
+      });
+    });
+    // 每隔 4～10 秒短暫錯位，閱讀彈窗時暫停。
+    function pulse() {
+      if (enabled() && !document.hidden && !viewer.classList.contains("show")) {
+        const visible = [
+          ...document.querySelectorAll(
+            "h1,.active .resume-caption,.cover,#projects h2,#contact h2,.timeline-section-pointer .h2",
+          ),
+        ].filter((el) => {
+          const r = el.getBoundingClientRect();
+          return r.height && r.bottom > 80 && r.top < innerHeight;
+        });
+        const el = visible[Math.floor(Math.random() * visible.length)];
+        if (el) {
+          const duration = 350 + Math.random() * 280;
+          el.style.setProperty("--speed", duration + "ms");
+          el.classList.add("glitch");
+          if (Math.random() < 0.3) document.body.classList.add("tear");
+          setTimeout(() => {
+            el.classList.remove("glitch");
+            document.body.classList.remove("tear");
+          }, duration + 150);
+        }
+      }
+      setTimeout(pulse, 4000 + Math.random() * 6000);
+    }
+    setTimeout(pulse, 5400);
+
+  </script>
 </body>
 
 </html>
